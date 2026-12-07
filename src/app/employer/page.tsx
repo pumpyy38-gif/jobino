@@ -91,7 +91,7 @@ export default async function EmployerPage() {
               <li>Редактирование в кабинете</li>
             </ul>
             <a href="#request" className="btn btn-outline btn-block" style={{ marginTop: 14 }}>
-              Выбрать «Базовый»
+              Оставить заявку
             </a>
           </div>
           <div className="card" style={{ padding: 22, borderColor: 'var(--accent)' }}>
@@ -99,13 +99,13 @@ export default async function EmployerPage() {
             <div style={{ fontSize: 17, fontWeight: 600, margin: '6px 0 2px' }}>Приоритетное размещение</div>
             <div className="small muted">30 дней, закрепление в начале выдачи</div>
             <ul className="prose" style={{ fontSize: 15, paddingLeft: 20, marginTop: 10 }}>
-              <li>Всё из базового тарифа</li>
+              <li>Всё из обычного размещения</li>
               <li>Закрепление в начале выдачи города</li>
               <li>Метка «Приоритет» в карточке</li>
               <li>Приоритет в поиске по профессии</li>
             </ul>
             <a href="#request" className="btn btn-primary btn-block" style={{ marginTop: 14 }}>
-              Выбрать «Приоритет»
+              Оставить заявку
             </a>
           </div>
         </div>

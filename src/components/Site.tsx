@@ -71,7 +71,7 @@ export function Footer() {
             <h4>Работодателям</h4>
             <ul>
               <li><Link href="/employer">Разместить вакансию</Link></li>
-              <li><Link href="/employer#tariffs">Тарифы</Link></li>
+              <li><Link href="/employer#tariffs">Условия размещения</Link></li>
               <li><Link href="/employer#faq">Вопросы и ответы</Link></li>
             </ul>
           </div>
