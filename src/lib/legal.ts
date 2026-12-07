@@ -1,34 +1,50 @@
 /**
  * Реквизиты оператора персональных данных (152-ФЗ).
- * Заполняются переменными окружения, чтобы не хардкодить данные владельца в коде.
+ * Важно: читаем через скобки `process.env['KEY']` — при сборке Next подставляет
+ * значения в `process.env.KEY`, и переменные, которых не было на билде, остаются пустыми.
  */
-export const OPERATOR = {
-  name: process.env.OPERATOR_NAME || 'Владелец сайта JOBINO',
-  status: process.env.OPERATOR_STATUS || '',
-  inn: process.env.OPERATOR_INN || '',
-  ogrnip: process.env.OPERATOR_OGRNIP || '',
-  address: process.env.OPERATOR_ADDRESS || '',
-  region: process.env.OPERATOR_REGION || '',
-  email: process.env.OPERATOR_EMAIL || 'support@jobino.ru',
-  phone: process.env.OPERATOR_PHONE || '',
-  site: 'jobino.ru',
-  siteUrl: process.env.SITE_URL || 'https://jobino.ru',
+const env = (key: string, fallback = ''): string => {
+  const v = process.env[key]
+  return v && v.trim() ? v : fallback
 }
 
-export const POLICY_DATE = process.env.POLICY_DATE || '7 декабря 2026 года'
-
-/** Хватает ли реквизитов, чтобы политика была юридически корректной. */
-export function operatorIsComplete(): boolean {
-  return Boolean(OPERATOR.inn && OPERATOR.address && OPERATOR.email && OPERATOR.name !== 'Владелец сайта JOBINO')
+export interface Operator {
+  name: string
+  status: string
+  inn: string
+  ogrnip: string
+  address: string
+  email: string
+  phone: string
+  site: string
 }
 
-export const OPERATOR_ROWS = (): { label: string; value: string }[] =>
-  [
-    { label: 'Оператор', value: OPERATOR.name },
-    { label: 'Статус', value: OPERATOR.status },
-    { label: 'ИНН', value: OPERATOR.inn },
-    { label: 'ОГРНИП', value: OPERATOR.ogrnip },
-    { label: 'Адрес для обращений', value: OPERATOR.address },
-    { label: 'Электронная почта', value: OPERATOR.email },
-    { label: 'Телефон', value: OPERATOR.phone },
+export function getOperator(): Operator {
+  return {
+    name: env('OPERATOR_NAME', 'Владелец сайта JOBINO'),
+    status: env('OPERATOR_STATUS'),
+    inn: env('OPERATOR_INN'),
+    ogrnip: env('OPERATOR_OGRNIP'),
+    address: env('OPERATOR_ADDRESS'),
+    email: env('OPERATOR_EMAIL', 'support@jobino.ru'),
+    phone: env('OPERATOR_PHONE'),
+    site: 'jobino.ru',
+  }
+}
+
+export function getPolicyDate(): string {
+  return env('POLICY_DATE', '7 декабря 2026 года')
+}
+
+export function operatorRows(): { label: string; value: string }[] {
+  const o = getOperator()
+  return [
+    { label: 'Оператор', value: o.name },
+    { label: 'Статус', value: o.status },
+    { label: 'ИНН', value: o.inn },
+    { label: 'ОГРНИП', value: o.ogrnip },
+    { label: 'Адрес для обращений', value: o.address },
+    { label: 'Электронная почта', value: o.email },
+    { label: 'Телефон', value: o.phone },
   ].filter((r) => r.value)
+}

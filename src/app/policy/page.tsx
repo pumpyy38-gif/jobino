@@ -1,6 +1,6 @@
 import { Breadcrumbs } from '@/components/Site'
 import { pageMeta } from '@/lib/seo'
-import { OPERATOR, OPERATOR_ROWS, POLICY_DATE } from '@/lib/legal'
+import { getOperator, operatorRows, getPolicyDate } from '@/lib/legal'
 
 export const metadata = pageMeta({
   title: 'Политика конфиденциальности и обработка данных',
@@ -10,7 +10,9 @@ export const metadata = pageMeta({
 })
 
 export default function PolicyPage() {
-  const rows = OPERATOR_ROWS()
+  const OPERATOR = getOperator()
+  const rows = operatorRows()
+  const POLICY_DATE = getPolicyDate()
   return (
     <div className="container" style={{ maxWidth: 880 }}>
       <Breadcrumbs items={[{ label: 'Политика конфиденциальности' }]} />

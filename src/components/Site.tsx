@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { IconBriefcase, IconSearch, IconPin, IconChart, IconUser } from './Icons'
 import { Nav } from './Nav'
-import { OPERATOR } from '@/lib/legal'
+import { getOperator } from '@/lib/legal'
 import { CityButton } from './CityButton'
 
 export const SITE_NAME = process.env.SITE_NAME || 'JOBINO'
@@ -48,6 +48,7 @@ export function MobileNav({ active }: { active?: 'vacancies' | 'salaries' | 'cit
 }
 
 export function Footer() {
+  const OPERATOR = getOperator()
   return (
     <footer className="footer">
       <div className="container">
