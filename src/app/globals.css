@@ -637,9 +637,9 @@ p:last-child { margin-bottom: 0; }
 
 /* ── Cookie-уведомление и правовые блоки ── */
 .cookie-note {
-  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-  max-width: 860px; margin: 0 auto;
+  position: fixed; left: 16px; bottom: 16px; z-index: 90;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  max-width: 520px; margin: 0;
   background: #fff; border: 1px solid var(--border); border-radius: 16px;
   padding: 14px 16px; box-shadow: 0 18px 44px rgba(16, 24, 40, 0.16);
   font-size: 13.5px; color: var(--muted);
@@ -661,7 +661,7 @@ p:last-child { margin-bottom: 0; }
 .footer-legal a { color: var(--muted); text-decoration: underline; }
 
 @media (max-width: 720px) {
-  .cookie-note { left: 10px; right: 10px; bottom: 76px; padding: 12px; gap: 10px; }
+  .cookie-note { left: 10px; right: 10px; bottom: 76px; max-width: none; padding: 12px; gap: 10px; }
   .cookie-note p { flex: 1 1 100%; font-size: 12.5px; }
   .cookie-note-actions { width: 100%; }
   .cookie-note-actions .btn { flex: 1; }

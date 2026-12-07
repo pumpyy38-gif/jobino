@@ -3,6 +3,7 @@
  * Повторный запуск обновляет тексты по slug, не создавая дублей.
  */
 import { exec, ensureSchema, q } from '../src/lib/db.ts'
+import { EXTRA_POSTS } from './posts-extra.ts'
 
 interface Post {
   slug: string
@@ -213,6 +214,7 @@ const POSTS: Post[] = [
 
 Если опыта нет, подчеркните то, что есть: работа с людьми, учёба, волонтёрство, стабильность. И откликайтесь сразу на несколько магазинов — собеседования в рознице проходят быстро, решение часто объявляют в тот же день.`,
   },
+  ...EXTRA_POSTS,
 ]
 
 await ensureSchema()
