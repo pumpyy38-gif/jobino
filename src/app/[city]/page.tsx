@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCity, cityProfessions, cityTotals, cityProfessionCount, cityCompanies, listVacancies, popularProfessions, listPosts } from '@/lib/queries'
-import { VacancyList, CountLine } from '@/components/VacancyCard'
+import { VacancyList } from '@/components/VacancyCard'
 import { SearchBar } from '@/components/SearchBar'
 import { Breadcrumbs } from '@/components/Site'
 import { IconArrow } from '@/components/Icons'
@@ -57,9 +57,7 @@ export default async function CityPage({
         <div>
           <h1>Работа в {city.prepositional}</h1>
           <p className="sub">
-            <CountLine n={totals.total} what="вакансия" /> от {totals.companies}{' '}
-            {totals.companies === 1 ? 'компании' : 'компаний'}
-            {city.slug === 'rossiya' ? ' по всей России' : ''}. Обновляется ежедневно.
+            Свежие вакансии от партнёров и работодателей. Обновляется ежедневно.
           </p>
         </div>
       </div>
