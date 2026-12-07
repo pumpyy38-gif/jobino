@@ -58,24 +58,6 @@ export default async function HomePage() {
             Вакансии от проверенных партнёров: реальные вилки, понятные условия, отклик в один клик.
           </p>
           <SearchBar />
-          <div className="hero-stats">
-            <div className="glass">
-              <b>{new Intl.NumberFormat('ru-RU').format(totals.vacancies)}</b>
-              <span>вакансий</span>
-            </div>
-            <div className="glass">
-              <b>{totals.cities}</b>
-              <span>{plural(totals.cities, ['город', 'города', 'городов'])}</span>
-            </div>
-            <div className="glass">
-              <b>{totals.companies}</b>
-              <span>компаний</span>
-            </div>
-            <div className="glass">
-              <b>1 мин</b>
-              <span>на отклик</span>
-            </div>
-          </div>
           </div>
 
           <aside className="steps">
@@ -192,7 +174,7 @@ export default async function HomePage() {
         <div className="promo">
           <div>
             <h2>Ищете сотрудников?</h2>
-            <p>Разместите вакансию за 200 ₽ на 30 дней. Оплата картой, без бухгалтерии и договора.</p>
+            <p>Оставьте заявку — свяжемся, уточним условия и опубликуем вакансию.</p>
           </div>
           <Link href="/employer" className="btn btn-primary">
             Разместить вакансию
@@ -200,10 +182,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <p className="small muted" style={{ marginTop: 28 }}>
-        <CountLine n={totals.vacancies} what="вакансия" /> от {totals.companies} компаний в {totals.cities}{' '}
-        {plural(totals.cities, ['городе', 'городах', 'городах'])}. Данные обновляются ежедневно.
-      </p>
     </div>
   )
 }

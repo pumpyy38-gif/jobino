@@ -517,6 +517,9 @@ p:last-child { margin-bottom: 0; }
   .vac-side { flex-direction: row; align-items: center; justify-content: space-between; }
   .vac-salary { font-size: 20px; }
   .nav { display: none; }
+  .header-inner { position: relative; justify-content: center; }
+  .header-spacer { display: none; }
+  .header .city-wrap { position: absolute; right: 0; }
   .header .city-btn { height: 36px; padding: 0 10px; }
   .header .city-btn .city-name { max-width: 96px; }
   .main { padding: 12px 0 84px; }
@@ -558,18 +561,33 @@ p:last-child { margin-bottom: 0; }
 .vac { border-radius: 18px; }
 .vac-meta > span + span::before { content: '·'; margin-right: 9px; color: #c3c9d5; }
 .btn-apply {
-  height: 38px; padding: 0 16px; font-size: 13.5px;
-  background: var(--accent-soft); color: var(--accent-ink);
-  border: 1px solid #d3e1ff; box-shadow: none;
+  height: 46px; padding: 0 26px; font-size: 15px; font-weight: 600;
+  color: #fff; border: 0; border-radius: 999px;
+  background-image: linear-gradient(100deg, #0c55fe 0%, #4a86ff 30%, #7f74ff 48%, #4a86ff 66%, #0c55fe 100%);
+  background-size: 260% 100%;
+  animation: apply-sheen 3.6s linear infinite;
+  box-shadow: 0 6px 18px rgba(12, 85, 254, 0.28);
+  transition: transform 140ms ease, box-shadow 140ms ease;
 }
-.btn-apply:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-apply:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(12, 85, 254, 0.36);
+}
+@keyframes apply-sheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-apply { animation: none; background-image: linear-gradient(100deg, #0c55fe, #0c55fe); }
+}
 .side { position: sticky; top: calc(var(--header-h) + 18px); align-self: start; }
 
 @media (max-width: 640px) {
   .list-toolbar { flex-direction: column; align-items: stretch; gap: 6px; }
   .list-toolbar .sort { justify-content: flex-start; }
   .list-toolbar .sort .small { display: none; }
-  .btn-apply { height: 36px; padding: 0 14px; }
+  .btn-apply { height: 42px; padding: 0 18px; font-size: 14px; }
   .vac-side { flex-wrap: wrap; gap: 8px; }
 }
 

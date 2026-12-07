@@ -9,9 +9,9 @@ import { pageMeta, JsonLd, faqLd } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 export const metadata = pageMeta({
-  title: 'Разместить вакансию — 200 ₽ за 30 дней',
+  title: 'Разместить вакансию — заявка за минуту',
   description:
-    'Размещение вакансии на агрегаторе «JOBINO»: 200 ₽ за 30 дней, приоритет — 350 ₽. Оплата картой, отклики приходят на телефон, без договора и бухгалтерии.',
+    'Разместите вакансию на агрегаторе «JOBINO»: оставьте заявку — свяжемся, уточним условия и опубликуем. Отклики приходят на телефон.',
   path: '/employer',
 })
 
@@ -22,7 +22,7 @@ const FAQ = [
   },
   {
     q: 'Как происходит оплата?',
-    a: 'Картой онлайн через ЮKassa, 200 ₽ за 30 дней (350 ₽ — с закреплением в топе выдачи). Для юрлиц — счёт на оплату по заявке.',
+    a: 'Оставьте заявку в форме — мы свяжемся, согласуем условия размещения и опубликуем вакансию. Оплата по договорённости, для юрлиц — счёт.',
   },
   {
     q: 'Что приходит работодателю?',
@@ -43,10 +43,9 @@ export default async function EmployerPage() {
       <Breadcrumbs items={[{ label: 'Работодателям' }]} />
 
       <div className="page-head">
-        <h1>Разместите вакансию за 200 ₽</h1>
+        <h1>Разместите вакансию</h1>
         <p className="sub">
-          30 дней показа на страницах города и профессии. Без договора, бухгалтерии и менеджера: оплата картой,
-          отклики — сразу на телефон.
+          Оставьте заявку — свяжемся, уточним условия и опубликуем вакансию. Отклики приходят сразу на телефон.
         </p>
       </div>
 
@@ -78,15 +77,14 @@ export default async function EmployerPage() {
 
       <section id="tariffs" className="section" style={{ marginTop: 0 }}>
         <div className="section-head">
-          <h2>Тарифы</h2>
-          <span className="small muted">оплата картой или по счёту</span>
+          <h2>Варианты размещения</h2>
+          <span className="small muted">условия согласуем по заявке</span>
         </div>
         <div className="grid grid-2">
           <div className="card" style={{ padding: 22 }}>
             <div className="small muted">Базовый</div>
-            <div className="tabular" style={{ fontSize: 28, fontWeight: 700, margin: '4px 0' }}>
-              200 ₽ <span className="small muted">/ 30 дней</span>
-            </div>
+            <div style={{ fontSize: 17, fontWeight: 600, margin: '6px 0 2px' }}>Обычное размещение</div>
+            <div className="small muted">30 дней показа на страницах города и профессии</div>
             <ul className="prose" style={{ fontSize: 15, paddingLeft: 20, marginTop: 10 }}>
               <li>Показ на странице города и профессии</li>
               <li>Отклики на телефон и e-mail</li>
@@ -98,9 +96,8 @@ export default async function EmployerPage() {
           </div>
           <div className="card" style={{ padding: 22, borderColor: 'var(--accent)' }}>
             <div className="small muted">Приоритет</div>
-            <div className="tabular" style={{ fontSize: 28, fontWeight: 700, margin: '4px 0' }}>
-              350 ₽ <span className="small muted">/ 30 дней</span>
-            </div>
+            <div style={{ fontSize: 17, fontWeight: 600, margin: '6px 0 2px' }}>Приоритетное размещение</div>
+            <div className="small muted">30 дней, закрепление в начале выдачи</div>
             <ul className="prose" style={{ fontSize: 15, paddingLeft: 20, marginTop: 10 }}>
               <li>Всё из базового тарифа</li>
               <li>Закрепление в начале выдачи города</li>

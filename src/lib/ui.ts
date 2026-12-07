@@ -66,8 +66,14 @@ export function monthlySalary(v: SalaryLike): number | null {
 const LOGO_COLORS = ['#2f5fd0', '#0f766e', '#9a5b13', '#5b3fa8', '#a13a4f', '#1d6fa5', '#4d6b1f', '#7b4bb5']
 
 /** Монограмма компании: буква + стабильный цвет по названию. */
+const LEGAL_FORM = /^(ООО|ОАО|ЗАО|ПАО|АО|ИП|МУП|ГУП|ФГУП|НКО|АНО|ОО|ТД|ТК)\s+/i
+
 export function monogram(name: string | null | undefined): { letter: string; color: string } {
-  const clean = (name || '?').trim()
+  // «ООО "FixPrice"» → «FixPrice», чтобы в кружке была буква бренда, а не «О»
+  const clean = (name || '?')
+    .replace(LEGAL_FORM, '')
+    .replace(/[«»"']/g, '')
+    .trim() || '?'
   const letter = clean.slice(0, 1).toUpperCase()
   // одинаковый цвет для одного бренда: «Яндекс.Еда» и «Яндекс.Лавка» → «Яндекс»
   const brand = clean.split(/[.\s«»"-]/).filter(Boolean)[0] || clean

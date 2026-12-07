@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getCity, cityProfessions, cityTotals, cityProfessionCount, cityCompanies, listVacancies, popularProfessions, listPosts } from '@/lib/queries'
 import { VacancyList, CountLine } from '@/components/VacancyCard'
 import { SearchBar } from '@/components/SearchBar'
-import { Breadcrumbs, PageStats } from '@/components/Site'
+import { Breadcrumbs } from '@/components/Site'
 import { IconArrow } from '@/components/Icons'
 import { cityIntro } from '@/lib/textgen'
 import { fmtMoney, plural } from '@/lib/text'
@@ -62,15 +62,6 @@ export default async function CityPage({
             {city.slug === 'rossiya' ? ' по всей России' : ''}. Обновляется ежедневно.
           </p>
         </div>
-        <PageStats
-          items={[
-            { value: totals.total, label: totals.total === 1 ? 'вакансия' : 'вакансий' },
-            { value: totals.companies, label: totals.companies === 1 ? 'компания' : 'компаний' },
-            ...(dirCount > 1
-              ? [{ value: dirCount, label: plural(dirCount, ['направление', 'направления', 'направлений']) }]
-              : []),
-          ]}
-        />
       </div>
 
       <SearchBar defaultCity={city.slug} defaultCityName={city.name} />
@@ -181,7 +172,7 @@ export default async function CityPage({
           <div className="card">
             <h3>Разместить вакансию</h3>
             <p className="small muted" style={{ margin: '6px 0 12px' }}>
-              200 ₽ за 30 дней. Вакансию увидят те, кто ищет работу в {city.prepositional}.
+              Вакансию увидят те, кто ищет работу в {city.prepositional}.
             </p>
             <Link href="/employer" className="btn btn-outline btn-sm btn-block">
               Разместить
