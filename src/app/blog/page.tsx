@@ -2,10 +2,17 @@ import Link from 'next/link'
 import { listPosts } from '@/lib/queries'
 import { Breadcrumbs } from '@/components/Site'
 import { fmtDate } from '@/lib/text'
-import { IconBriefcase } from '@/components/Icons'
 import { pageMeta } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
+
+const COVERS = [
+  '/images/work-warehouse.jpg',
+  '/images/work-factory.jpg',
+  '/images/work-shop.jpg',
+  '/images/work-med.jpg',
+  '/images/work-build.jpg',
+]
 
 export const metadata = pageMeta({
   title: 'Журнал — как искать работу и сколько платят',
@@ -28,9 +35,15 @@ export default async function BlogPage() {
         <div className="grid grid-2">
           {posts.map((p, idx) => (
             <article key={p.slug} className="card card-link post-card">
-              <span className={`post-cover post-cover-${(idx % 4) + 1}`} aria-hidden="true">
-                <IconBriefcase size={26} />
-              </span>
+              <span
+                className={`post-cover post-cover-${(idx % 4) + 1}`}
+                aria-hidden="true"
+                style={{
+                  backgroundImage: `url('${COVERS[idx % COVERS.length]}')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                }}
+              />
               <div className="small muted">{fmtDate(p.published_at)}</div>
               <h2 style={{ fontSize: 20, margin: '4px 0 6px' }}>
                 <Link href={`/blog/${p.slug}`}>{p.title}</Link>

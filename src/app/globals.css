@@ -398,7 +398,8 @@ p:last-child { margin-bottom: 0; }
 }
 
 .post-card { display: flex; flex-direction: column; gap: 6px; }
-.post-cover {
+.post-cover { position: relative; overflow: hidden;
+
   height: 96px; border-radius: 12px; margin-bottom: 8px;
   display: grid; place-items: center; color: #fff;
 }
@@ -793,3 +794,5 @@ p:last-child { margin-bottom: 0; }
 
 .mini-all { border-style: dashed; background: var(--surface); }
 .mini-all .money { color: var(--accent-ink); }
+
+.post-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(7,24,47,.25), rgba(7,24,47,.05)); }
