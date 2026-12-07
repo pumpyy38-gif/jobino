@@ -221,3 +221,6 @@ alter table cities add column if not exists vacancies_count int not null default
 
 -- Картинка вакансии, загруженная из админки
 alter table vacancies add column if not exists image_url text;
+
+alter table cities add column if not exists lat numeric;
+alter table cities add column if not exists lon numeric;

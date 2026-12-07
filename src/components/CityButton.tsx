@@ -46,19 +46,58 @@ export function CityButton() {
 
   const pathSlug = slugFromPath(pathname)
 
-  // Какой город показывать: из адреса страницы, иначе — подтверждённый в cookie
+  // Какой город показывать: из адреса страницы, иначе — подтверждённый, иначе — определённый по IP
   useEffect(() => {
     const cookieCity = readCookie('city_ok')
-    const active = pathSlug || cookieCity
+
     if (pathSlug && pathSlug !== 'rossiya') {
       setSlug(pathSlug)
-      // автопоказ вопроса при первом заходе на чужой город
       if (!asked && cookieCity !== pathSlug) {
         setOpen(true)
         setAsked(true)
       }
-    } else {
+      return
+    }
+
+    if (cookieCity) {
       setSlug(cookieCity)
+      return
+    }
+
+    // Город не выбран и не подтверждён — спрашиваем у сервера, откуда посетитель
+    let alive = true
+    ;(async () => {
+      try {
+        const geo = await fetch('/api/geo').then((r) => r.json())
+        if (!alive) return
+
+        // Основной путь: ближайший город по координатам (не зависит от языка названия)
+        let hit: CityHit | null = null
+        if (Number.isFinite(Number(geo?.lat)) && Number.isFinite(Number(geo?.lon))) {
+          const near = await fetch(`/api/cities/near?lat=${geo.lat}&lon=${geo.lon}`).then((r) => r.json())
+          if (near?.city?.slug) hit = { name: near.city.name, slug: near.city.slug }
+        }
+
+        // Резерв: поиск по названию города из гео-сервиса
+        if (!hit && geo?.city) {
+          const found = await fetch(`/api/cities?q=${encodeURIComponent(String(geo.city))}`).then((r) => r.json())
+          const items: CityHit[] = Array.isArray(found?.items) ? found.items : []
+          hit = items.find((c) => c.name.toLowerCase() === String(geo.city).toLowerCase()) || items[0] || null
+        }
+
+        if (!alive || !hit) return
+        setSlug(hit.slug)
+        setName(hit.name)
+        if (!asked) {
+          setOpen(true)
+          setAsked(true)
+        }
+      } catch {
+        /* не определили — останется «Выбрать город» */
+      }
+    })()
+    return () => {
+      alive = false
     }
   }, [pathSlug, asked])
 
@@ -117,9 +156,12 @@ export function CityButton() {
   }, [open, picking])
 
   function confirm() {
-    if (slug) saveCity(slug)
+    if (!slug) return
+    saveCity(slug)
     setOpen(false)
     setPicking(false)
+    // На главной и в поиске — сразу открываем город, на страницах города уже там
+    if (!pathSlug) router.push(`/${slug}`)
   }
 
   function pick(next: string, label: string) {
