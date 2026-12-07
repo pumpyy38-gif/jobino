@@ -36,6 +36,7 @@ export function CityButton() {
   const router = useRouter()
   const [slug, setSlug] = useState('')
   const [name, setName] = useState('')
+  const [inCity, setInCity] = useState('')
   const [open, setOpen] = useState(false)
   const [picking, setPicking] = useState(false)
   const [query, setQuery] = useState('')
@@ -111,7 +112,9 @@ export function CityButton() {
     fetch(`/api/cities?slug=${encodeURIComponent(slug)}`)
       .then((r) => r.json())
       .then((j) => {
-        if (alive) setName(j?.city?.name || '')
+        if (!alive) return
+        setName(j?.city?.name || '')
+        setInCity(j?.city?.prepositional || '')
       })
       .catch(() => {})
     return () => {
@@ -197,7 +200,7 @@ export function CityButton() {
           {name && !picking ? (
             <>
               <p className="city-pop-q">
-                Вы находитесь в <b>{name}</b>?
+                Вы находитесь в <b>{inCity || name}</b>?
               </p>
               <div className="city-pop-actions">
                 <button type="button" className="btn btn-sm btn-primary" onClick={confirm}>
