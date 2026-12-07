@@ -163,8 +163,6 @@ export function CityButton() {
     saveCity(slug)
     setOpen(false)
     setPicking(false)
-    // На главной и в поиске — сразу открываем город, на страницах города уже там
-    if (!pathSlug) router.push(`/${slug}`)
   }
 
   function pick(next: string, label: string) {

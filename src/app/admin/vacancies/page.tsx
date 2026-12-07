@@ -49,9 +49,14 @@ export default async function AdminVacanciesPage() {
             Здесь всё, что на сайте: ваши вакансии и партнёрские фиды. Скрыть можно в один клик.
           </p>
         </div>
-        <Link href="/admin/vacancies/new" className="btn btn-primary">
-          Добавить вакансию
-        </Link>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Link href="/admin/links" className="btn btn-outline">
+            Ссылки для отклика
+          </Link>
+          <Link href="/admin/vacancies/new" className="btn btn-primary">
+            Добавить вакансию
+          </Link>
+        </div>
       </div>
 
       {rows.length === 0 && (

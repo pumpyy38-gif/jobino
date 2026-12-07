@@ -165,10 +165,12 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
         <aside className="side" id="apply">
           <div className="card">
             <h3>Откликнуться</h3>
-            {v.provider_code ? (
+            {v.provider_code || v.url_original ? (
               <>
                 <p className="small muted" style={{ margin: '4px 0 12px' }}>
-                  Партнёрское предложение. Отклик оформляется на стороне {PROVIDER_LABEL[v.provider_code] || 'партнёра'} — анкета займёт минуту.
+                  {v.provider_code
+                    ? `Партнёрское предложение. Отклик оформляется на стороне ${PROVIDER_LABEL[v.provider_code] || 'партнёра'} — анкета займёт минуту.`
+                    : 'Отклик оформляется на сайте работодателя — форма займёт минуту.'}
                 </p>
                 <Link href={`/go/v${v.id}`} className="btn btn-primary btn-block">
                   Перейти к отклику

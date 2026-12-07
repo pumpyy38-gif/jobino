@@ -8,12 +8,29 @@ export interface Option {
   label: string
 }
 
+export type VacancyInitial = {
+  title?: string
+  company?: string
+  city?: string
+  salary_from?: string
+  salary_to?: string
+  salary_period?: string
+  profession?: string
+  schedule?: string
+  description?: string
+  link?: string
+}
+
 export function AdminVacancyForm({
   cities,
   professions,
+  initial,
+  vacancyId,
 }: {
   cities: string[]
   professions: Option[]
+  initial?: VacancyInitial
+  vacancyId?: string
 }) {
   const router = useRouter()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
@@ -28,7 +45,8 @@ export function AdminVacancyForm({
     setError('')
     const fd = new FormData(e.currentTarget)
     try {
-      const res = await fetch('/api/admin/vacancies', { method: 'POST', body: fd })
+      const url = vacancyId ? `/api/admin/vacancies?id=${vacancyId}` : '/api/admin/vacancies'
+      const res = await fetch(url, { method: vacancyId ? 'PATCH' : 'POST', body: fd })
       const json = await res.json().catch(() => ({}))
       if (!res.ok) {
         setError(json?.error || 'Не удалось сохранить вакансию')
@@ -63,17 +81,17 @@ export function AdminVacancyForm({
     <form className="form" onSubmit={onSubmit}>
       <div className="field">
         <label htmlFor="title">Название вакансии <span className="req">*</span></label>
-        <input id="title" name="title" required minLength={3} maxLength={200} placeholder="Курьер на своём автомобиле" />
+        <input id="title" name="title" required minLength={3} maxLength={200} placeholder="Курьер на своём автомобиле" defaultValue={initial?.title} />
       </div>
 
       <div className="grid grid-2" style={{ gap: 12 }}>
         <div className="field">
           <label htmlFor="company">Компания</label>
-          <input id="company" name="company" maxLength={200} placeholder="ООО «Ромашка»" />
+          <input id="company" name="company" maxLength={200} placeholder="ООО «Ромашка»" defaultValue={initial?.company} />
         </div>
         <div className="field">
           <label htmlFor="city">Город <span className="req">*</span></label>
-          <input id="city" name="city" required list="cities" maxLength={60} placeholder="Ижевск" />
+          <input id="city" name="city" required list="cities" maxLength={60} placeholder="Ижевск" defaultValue={initial?.city} />
           <datalist id="cities">
             {cities.map((c) => (
               <option key={c} value={c} />
@@ -85,15 +103,15 @@ export function AdminVacancyForm({
       <div className="grid grid-3" style={{ gap: 12 }}>
         <div className="field">
           <label htmlFor="salary_from">Зарплата от (₽)</label>
-          <input id="salary_from" name="salary_from" inputMode="numeric" placeholder="60000" />
+          <input id="salary_from" name="salary_from" inputMode="numeric" placeholder="60000" defaultValue={initial?.salary_from} />
         </div>
         <div className="field">
           <label htmlFor="salary_to">Зарплата до (₽)</label>
-          <input id="salary_to" name="salary_to" inputMode="numeric" placeholder="90000" />
+          <input id="salary_to" name="salary_to" inputMode="numeric" placeholder="90000" defaultValue={initial?.salary_to} />
         </div>
         <div className="field">
           <label htmlFor="salary_period">Период</label>
-          <select id="salary_period" name="salary_period" defaultValue="month">
+          <select id="salary_period" name="salary_period" defaultValue={initial?.salary_period || 'month'}>
             <option value="month">в месяц</option>
             <option value="shift">за смену</option>
             <option value="hour">в час</option>
@@ -104,7 +122,7 @@ export function AdminVacancyForm({
       <div className="grid grid-2" style={{ gap: 12 }}>
         <div className="field">
           <label htmlFor="profession">Профессия</label>
-          <select id="profession" name="profession" defaultValue="">
+          <select id="profession" name="profession" defaultValue={initial?.profession || ''}>
             <option value="">Определить автоматически</option>
             {professions.map((p) => (
               <option key={p.value} value={p.value}>{p.label}</option>
@@ -113,13 +131,14 @@ export function AdminVacancyForm({
         </div>
         <div className="field">
           <label htmlFor="schedule">График</label>
-          <input id="schedule" name="schedule" maxLength={80} placeholder="2/2, полный день, вахта" />
+          <input id="schedule" name="schedule" maxLength={80} placeholder="2/2, полный день, вахта" defaultValue={initial?.schedule} />
         </div>
       </div>
 
       <div className="field">
         <label htmlFor="description">Описание <span className="req">*</span></label>
         <textarea
+          defaultValue={initial?.description}
           id="description"
           name="description"
           required
@@ -132,7 +151,7 @@ export function AdminVacancyForm({
 
       <div className="field">
         <label htmlFor="link">Ссылка для отклика</label>
-        <input id="link" name="link" inputMode="url" placeholder="https://ваша-партнёрская-ссылка" />
+        <input id="link" name="link" inputMode="url" placeholder="https://ваша-партнёрская-ссылка" defaultValue={initial?.link} />
         <span className="hint">Партнёрская или своя форма. Если пусто — покажем форму отклика на сайте.</span>
       </div>
 
@@ -171,7 +190,7 @@ export function AdminVacancyForm({
 
       <p className="small muted" style={{ margin: 0 }}><span className="req">*</span> — обязательные поля</p>
       <button className="btn btn-primary" type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Публикую…' : 'Опубликовать вакансию'}
+        {state === 'sending' ? 'Сохраняю…' : vacancyId ? 'Сохранить изменения' : 'Опубликовать вакансию'}
       </button>
     </form>
   )

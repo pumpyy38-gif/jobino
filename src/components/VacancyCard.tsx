@@ -13,7 +13,7 @@ export function VacancyCard({
   v,
   href,
   showCity = true,
-  applyLabel = 'Откликнуться',
+  applyLabel = 'Перейти',
 }: {
   v: VacancyListItem
   href?: string
@@ -69,7 +69,7 @@ export function VacancyCard({
       </div>
       <div className="vac-side">
         <span className="vac-date">{timeAgo(v.published_at)}</span>
-        <Link href={partner ? `/go/v${v.id}` : url} className="btn btn-primary btn-sm btn-apply" aria-label={`${applyLabel}: ${v.title}`}>
+        <Link href={url} className="btn btn-primary btn-sm btn-apply" aria-label={`${applyLabel}: ${v.title}`}>
           {applyLabel}
         </Link>
       </div>

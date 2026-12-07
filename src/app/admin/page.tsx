@@ -66,6 +66,7 @@ export default async function AdminPage() {
         <div style={{ display: 'flex', gap: 8 }}>
           <Link href="/admin/vacancies/new" className="btn btn-primary btn-sm">Добавить вакансию</Link>
           <Link href="/admin/vacancies" className="btn btn-outline btn-sm">Все вакансии</Link>
+          <Link href="/admin/links" className="btn btn-outline btn-sm">Ссылки для отклика</Link>
           <Link href="/admin/offers" className="btn btn-outline btn-sm">Партнёрские ссылки</Link>
         </div>
       </div>
