@@ -2,6 +2,8 @@ import { Breadcrumbs } from '@/components/Site'
 import { pageMeta } from '@/lib/seo'
 import { getOperator, operatorRows, getPolicyDate } from '@/lib/legal'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = pageMeta({
   title: 'Политика конфиденциальности и обработка данных',
   description:
