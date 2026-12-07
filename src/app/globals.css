@@ -797,3 +797,17 @@ p:last-child { margin-bottom: 0; }
 .mini-all .money { color: var(--accent-ink); }
 
 .post-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(7,24,47,.42), rgba(7,24,47,.18)); }
+
+/* «База знаний» с фото-обложкой — в один ряд с новостями */
+.know-card.has-cover {
+  padding: 0; overflow: hidden; border: 1px solid var(--border);
+  background: #fff; color: var(--ink); gap: 6px;
+}
+.know-card.has-cover .know-cover { height: 108px; border-radius: 0; margin-bottom: 4px; }
+.know-card.has-cover > b,
+.know-card.has-cover > .small,
+.know-card.has-cover > .know-tags,
+.know-card.has-cover > .know-link { margin-left: 14px; margin-right: 14px; }
+.know-card.has-cover > b { margin-top: 2px; }
+.know-card.has-cover .know-link { margin-bottom: 14px; }
+.know-card.has-cover .small { color: var(--muted); }

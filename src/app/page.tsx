@@ -264,7 +264,12 @@ export default async function HomePage() {
                 <span className="small muted">{post.excerpt}</span>
               </Link>
             ))}
-            <Link href="/blog" className="know-card on-photo" style={{ backgroundImage: "url('/images/work-warehouse-3.jpg')" }}>
+            <Link href="/blog" className="know-card has-cover">
+              <span
+                className="news-cover know-cover"
+                aria-hidden="true"
+                style={{ backgroundImage: "url('/images/work-warehouse-3.jpg')" }}
+              />
               <b>База знаний</b>
               <span className="small">Как устроиться на вахту, какие документы нужны, сколько платят — короткие разборы без воды.</span>
               <span className="know-tags">
