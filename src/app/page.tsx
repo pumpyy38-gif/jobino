@@ -13,6 +13,7 @@ import {
 import { fmtMoney, plural, timeAgo } from '@/lib/text'
 import { pageMeta } from '@/lib/seo'
 import { monogram } from '@/lib/ui'
+import { coverFor } from '@/lib/covers'
 
 export const dynamic = 'force-dynamic'
 
@@ -257,7 +258,7 @@ export default async function HomePage() {
                 <span
                   className="news-cover"
                   aria-hidden="true"
-                  style={{ backgroundImage: `url('${['/images/work-shop-2.jpg', '/images/work-courier-2.jpg', '/images/work-med-2.jpg'][i % 3]}')` }}
+                  style={{ backgroundImage: `url('${coverFor(post.slug, i)}')` }}
                 />
                 <b>{post.title}</b>
                 <span className="small muted">{post.excerpt}</span>

@@ -2,35 +2,10 @@ import Link from 'next/link'
 import { listPosts } from '@/lib/queries'
 import { Breadcrumbs } from '@/components/Site'
 import { fmtDate } from '@/lib/text'
+import { coverFor } from '@/lib/covers'
 import { pageMeta } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
-
-/** Обложка по теме статьи — чтобы фото совпадало с содержанием. */
-function coverFor(slug: string, idx: number): string {
-  const m: [string, string][] = [
-    ['medsestr', '/images/work-med-2.jpg'],
-    ['medknizhka', '/images/work-med-2.jpg'],
-    ['sklad', '/images/work-warehouse-2.jpg'],
-    ['sobesedovanie', '/images/work-warehouse-2.jpg'],
-    ['voditel', '/images/work-build-2.jpg'],
-    ['vahta', '/images/work-warehouse-3.jpg'],
-    ['zarplat', '/images/work-warehouse-2.jpg'],
-    ['kurer', '/images/work-courier-2.jpg'],
-    ['podrabotka', '/images/work-courier-2.jpg'],
-    ['ryadom', '/images/work-shop-2.jpg'],
-  ]
-  for (const [key, img] of m) if (slug.includes(key)) return img
-  return COVERS[idx % COVERS.length]
-}
-
-const COVERS = [
-  '/images/work-warehouse-2.jpg',
-  '/images/work-shop-2.jpg',
-  '/images/work-med-2.jpg',
-  '/images/work-build-2.jpg',
-  '/images/work-courier-2.jpg',
-]
 
 export const metadata = pageMeta({
   title: 'Журнал — как искать работу и сколько платят',
