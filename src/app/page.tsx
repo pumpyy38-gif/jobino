@@ -1,10 +1,18 @@
 import Link from 'next/link'
 import { SearchBar } from '@/components/SearchBar'
-import { CountLine } from '@/components/VacancyCard'
-import { IconArrow, IconBox, IconHammer, IconMed, IconShop, IconCup, IconTruck, IconBriefcase } from '@/components/Icons'
-import { listCities, popularProfessions, latestVacancies, siteTotals, topSalaries } from '@/lib/queries'
-import { fmtMoney, plural } from '@/lib/text'
+import { IconArrow, IconBox, IconHammer, IconMed, IconShop, IconCup, IconTruck, IconBriefcase, IconCheck, IconChart, IconPin } from '@/components/Icons'
+import {
+  listCities,
+  popularProfessions,
+  latestVacancies,
+  siteTotals,
+  topSalaries,
+  topCompanies,
+  listPosts,
+} from '@/lib/queries'
+import { fmtMoney, plural, timeAgo } from '@/lib/text'
 import { pageMeta } from '@/lib/seo'
+import { monogram } from '@/lib/ui'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,27 +45,40 @@ const CATEGORY_ICON: Record<string, React.ReactNode> = {
   other: <IconBriefcase size={22} />,
 }
 
+function money(v: { salary_from: number | null; salary_to: number | null }) {
+  if (v.salary_to && v.salary_from) return `${fmtMoney(v.salary_from)} — ${fmtMoney(v.salary_to)} ₽`
+  if (v.salary_to) return `до ${fmtMoney(v.salary_to)} ₽`
+  if (v.salary_from) return `от ${fmtMoney(v.salary_from)} ₽`
+  return 'По договорённости'
+}
+
 export default async function HomePage() {
-  const [cities, professions, totals, fresh, salaries] = await Promise.all([
-    listCities(6),
+  const [cities, professions, totals, fresh, salaries, companies, posts] = await Promise.all([
+    listCities(10),
     popularProfessions(8),
     siteTotals(),
     latestVacancies(8),
     topSalaries(3),
+    topCompanies(6),
+    listPosts(),
   ])
+
+  const dayJobs = fresh.slice(0, 3)
+  // «Свежие вакансии» — другие записи, чтобы не дублировать «Вакансии дня»
+  const restJobs = fresh.slice(3, 7)
 
   return (
     <div className="container">
       <section className="hero">
         <div className="hero-grid">
           <div className="hero-inner">
-          <h1>
-            Работа рядом — <i>без сюрпризов</i>
-          </h1>
-          <p className="lead">
-            Вакансии от проверенных партнёров: реальные вилки, понятные условия, отклик в один клик.
-          </p>
-          <SearchBar />
+            <h1>
+              Работа рядом — <i>без сюрпризов</i>
+            </h1>
+            <p className="lead">
+              Вакансии от проверенных партнёров: реальные вилки, понятные условия, отклик в один клик.
+            </p>
+            <SearchBar />
           </div>
 
           <aside className="steps">
@@ -70,13 +91,46 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {dayJobs.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <h2>Вакансии дня</h2>
+            <Link href="/poisk">
+              Смотреть все <IconArrow size={14} />
+            </Link>
+          </div>
+          <div className="rail">
+            {dayJobs.map((v) => (
+              <Link key={v.id} href={`/${v.city_slug}/vacancy/${v.id}`} className="rail-card">
+                <span className="rail-money">{money(v)}</span>
+                <span className="rail-title">{v.title}</span>
+                <span className="rail-meta">
+                  {v.company_name} · {v.city_slug === 'rossiya' ? 'по России' : v.city_name}
+                </span>
+                <span className="rail-foot">
+                  <span className="rail-time">{timeAgo(v.published_at)}</span>
+                  <span className="rail-go">Подробнее</span>
+                </span>
+              </Link>
+            ))}
+            <Link href="/poisk" className="promo-tile">
+              <span>
+                <b>{totals.vacancies >= 100 ? `Более ${new Intl.NumberFormat('ru-RU').format(totals.vacancies)} вакансий` : 'Работа по всей России'}</b>
+                <span className="block">Курьеры, склад, торговля, производство, медицина — с фильтрами по городу и графику.</span>
+              </span>
+              <span className="btn btn-sm">Подобрать</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section className="section">
         <div className="section-head">
           <h2>Популярные направления</h2>
           <Link href="/zarplaty">Сколько платят <IconArrow size={14} /></Link>
         </div>
         <div className="tiles">
-          {professions.map((p) => (
+          {professions.slice(0, 7).map((p) => (
             <Link key={p.slug} href={`/poisk?q=${encodeURIComponent(p.name)}`} className="tile">
               <span className="tile-ico">{SLUG_ICON[p.slug] || CATEGORY_ICON[p.category] || <IconBriefcase size={22} />}</span>
               <span>
@@ -87,6 +141,20 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
+          <Link href="/zarplaty" className="tile">
+            <span className="tile-ico">{<IconChart size={22} />}</span>
+            <span>
+              <b>Зарплаты</b>
+              <span>медианы по профессиям</span>
+            </span>
+          </Link>
+          <Link href="/goroda" className="tile">
+            <span className="tile-ico">{<IconPin size={22} />}</span>
+            <span>
+              <b>Города</b>
+              <span>работа рядом с домом</span>
+            </span>
+          </Link>
           <Link href="/poisk" className="tile" style={{ borderStyle: 'dashed', background: 'var(--surface)' }}>
             <span className="tile-ico"><IconArrow size={20} /></span>
             <span>
@@ -97,40 +165,56 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <h2>Свежие вакансии</h2>
-          <Link href="/poisk">
-            Все вакансии <IconArrow size={14} />
-          </Link>
-        </div>
-        {fresh.length ? (
-          <div className="grid grid-4">
-            {fresh.slice(0, 8).map((v) => (
-              <Link key={v.id} href={`/${v.city_slug}/vacancy/${v.id}`} className="mini">
-                <span className="money">
-                  {v.salary_to ? `${fmtMoney(v.salary_to)} ₽` : v.salary_from ? `от ${fmtMoney(v.salary_from)} ₽` : 'По договорённости'}
+      {companies.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <h2>Компании, которые нанимают</h2>
+            <Link href="/poisk">Все вакансии <IconArrow size={14} /></Link>
+          </div>
+          <div className="rail">
+            {companies.slice(0, 3).map((c) => (
+              <Link key={c.slug} href={`/company/${c.slug}`} className="company-card">
+                <span className="logo-tile logo-tile-mono" style={{ background: monogram(c.name).color }} aria-hidden="true">
+                  {monogram(c.name).letter}
                 </span>
+                <span className="company-info">
+                  <b>{c.name}</b>
+                  <span className="muted small">
+                    {c.vacancies_count} {plural(c.vacancies_count, ['вакансия', 'вакансии', 'вакансий'])}
+                  </span>
+                </span>
+              </Link>
+            ))}
+            <Link href="/employer" className="promo-tile promo-orange">
+              <span>
+                <b>Хочу в этот блок</b>
+                <span className="mt-6 block">Разместите вакансию — покажем соискателям в вашем городе.</span>
+              </span>
+              <span className="btn btn-sm">Разместить</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {restJobs.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <h2>Свежие вакансии</h2>
+            <Link href="/poisk">Все вакансии <IconArrow size={14} /></Link>
+          </div>
+          <div className="grid grid-4">
+            {restJobs.map((v) => (
+              <Link key={v.id} href={`/${v.city_slug}/vacancy/${v.id}`} className="mini">
+                <span className="money">{money(v)}</span>
                 <span className="name">{v.title}</span>
                 <span className="where">
-                  {v.company_name} · {v.city_name}
+                  {v.company_name} · {v.city_slug === 'rossiya' ? 'по России' : v.city_name}
                 </span>
               </Link>
             ))}
           </div>
-        ) : (
-          <div className="empty">
-            <h3>Вакансии подключаются</h3>
-            <p className="muted">
-              Партнёрские программы ещё не передали фид. Как только подключим — здесь появятся вакансии.
-            </p>
-            <div className="chips">
-              <Link href="/employer" className="chip">Разместить свою</Link>
-              <Link href="/zarplaty" className="chip">Зарплаты по профессиям</Link>
-            </div>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {salaries.length > 0 && (
         <section className="section">
@@ -156,6 +240,57 @@ export default async function HomePage() {
         </section>
       )}
 
+      {posts.length > 0 && (
+        <section className="section">
+          <div className="section-head">
+            <h2>Новости и статьи</h2>
+            <Link href="/blog">Все материалы <IconArrow size={14} /></Link>
+          </div>
+          <div className="news-grid">
+            {posts.slice(0, 3).map((post, i) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="news-card">
+                <span className={`news-cover cover-${(i % 4) + 1}`} aria-hidden="true" />
+                <b>{post.title}</b>
+                <span className="small muted">{post.excerpt}</span>
+              </Link>
+            ))}
+            <Link href="/blog" className="know-card">
+              <b>База знаний</b>
+              <span className="small">Как устроиться на вахту, какие документы нужны, сколько платят — короткие разборы без воды.</span>
+              <span className="know-tags">
+                <span>вахта</span>
+                <span>медкнижка</span>
+                <span>собеседование</span>
+              </span>
+              <span className="know-link">Открыть журнал <IconArrow size={13} /></span>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="employer-cta">
+          <div>
+            <h2>Всё для работодателей</h2>
+            <p>
+              Разместите вакансию и получайте отклики от соискателей вашего города. Без резюме, долгих согласований
+              и менеджеров — заявку обрабатываем в тот же день.
+            </p>
+            <ul className="cta-list">
+              <li><IconCheck size={16} /> Показ на странице города и профессии</li>
+              <li><IconCheck size={16} /> Отклики приходят на телефон</li>
+              <li><IconCheck size={16} /> Правки в вакансии в любой момент</li>
+            </ul>
+          </div>
+          <div className="cta-side">
+            <Link href="/employer" className="btn btn-primary btn-block">
+              Оставить заявку
+            </Link>
+            <span className="small">Свяжемся, поможем с текстом и опубликуем.</span>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="section-head">
           <h2>Города</h2>
@@ -169,19 +304,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      <section className="section">
-        <div className="promo">
-          <div>
-            <h2>Ищете сотрудников?</h2>
-            <p>Оставьте заявку — свяжемся, уточним условия и опубликуем вакансию.</p>
-          </div>
-          <Link href="/employer" className="btn btn-primary">
-            Разместить вакансию
-          </Link>
-        </div>
-      </section>
-
     </div>
   )
 }

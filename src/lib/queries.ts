@@ -417,3 +417,13 @@ export async function cityCompanies(cityId: number, limit = 8) {
     [cityId],
   )
 }
+
+/** Компании с вакансиями — для блока «Работодатели» на главной. */
+export async function topCompanies(limit = 6) {
+  return q<{ name: string; slug: string; vacancies_count: number }>(
+    `select c.name, c.slug, c.vacancies_count from companies c
+     where c.vacancies_count > 0
+     order by c.vacancies_count desc, c.name
+     limit ${limit}`,
+  )
+}

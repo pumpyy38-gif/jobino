@@ -20,13 +20,14 @@ export async function GET(req: Request) {
   const rows = term
     ? await q<{ name: string; slug: string; vacancies_count: number }>(
         `select name, slug, vacancies_count from cities
-         where lower(name) like lower($1) || '%'
-         order by vacancies_count desc, name limit 8`,
+         where lower(name) like '%' || lower($1) || '%'
+         order by (lower(name) like lower($1) || '%') desc, vacancies_count desc, name
+         limit 14`,
         [term],
       )
     : await q<{ name: string; slug: string; vacancies_count: number }>(
         `select name, slug, vacancies_count from cities
-         where is_active order by vacancies_count desc, name limit 8`,
+         where is_active order by vacancies_count desc, name limit 14`,
       )
   return NextResponse.json({ items: rows })
 }
