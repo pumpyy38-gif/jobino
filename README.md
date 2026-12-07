@@ -239,3 +239,43 @@ scripts/
   db-init.ts           схема + справочники
   test-api.mjs         приёмочные тесты
 ```
+
+## Автодеплой (GitHub Actions)
+
+Репозиторий: https://github.com/pumpyy38-gif/jobino
+
+На каждый пуш в `main` запускаются два workflow:
+
+1. **CI** (`.github/workflows/ci.yml`) — `npm ci`, проверка типов, сборка.
+2. **Build & Deploy** (`.github/workflows/deploy.yml`) — собирает Docker-образ и публикует его в
+   `ghcr.io/pumpyy38-gif/jobino:latest` (и тег с SHA коммита). Затем, если заданы секреты сервера,
+   выкладывает образ на VPS через `docker compose pull && up -d`.
+
+### Чтобы включить выкладку на сервер
+
+Добавьте в **Settings → Secrets and variables → Actions**:
+
+| Секрет | Значение |
+|---|---|
+| `SSH_HOST` | IP сервера |
+| `SSH_USER` | пользователь (обычно `root`) |
+| `SSH_KEY` | приватный SSH-ключ для этого сервера |
+| `DEPLOY_PATH` | папка на сервере, например `/opt/jobino` (необязательно) |
+
+Пока секретов нет, workflow собирает и публикует образ, а шаг выкладки пропускается с пометкой в логе.
+
+На сервере один раз:
+
+```bash
+mkdir -p /opt/jobino && cd /opt/jobino
+docker login ghcr.io -u pumpyy38-gif --password-stdin   # токен с правом read:packages
+docker compose up -d
+```
+
+### Ручной пуш
+
+```bash
+git add -A && git commit -m "..." && git push
+```
+
+Токен GitHub лежит в `Desktop/jobino.txt` — он же используется как пароль для git.
