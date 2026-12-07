@@ -46,6 +46,13 @@ const PHOTOS = [
       'https://commons.wikimedia.org/wiki/File:Fort_Belvoir_Community_Hospital_astounds_with_groundbreaking_technology_and_devotion_to_patient_care_120530-A-AJ780-011.jpg',
   },
   {
+    file: 'work-truck-2.jpg',
+    use: 'Водители и перевозки',
+    author: 'Wikimedia Commons',
+    license: 'CC BY 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:2026_Chalmers_Cort%C3%A8ge_39.jpg',
+  },
+  {
     file: 'work-build-2.jpg',
     use: 'Строительство',
     author: 'Fons Heijnsbroek',

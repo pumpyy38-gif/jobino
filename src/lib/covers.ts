@@ -15,7 +15,7 @@ const BY_TOPIC: [string, string][] = [
   ['medknizhka', '/images/work-med-2.jpg'],
   ['sklad', '/images/work-warehouse-2.jpg'],
   ['sobesedovanie', '/images/work-warehouse-2.jpg'],
-  ['voditel', '/images/work-build-2.jpg'],
+  ['voditel', '/images/work-truck-2.jpg'],
   ['vahta', '/images/work-warehouse-3.jpg'],
   ['zarplat', '/images/work-warehouse-2.jpg'],
   ['kurer', '/images/work-courier-2.jpg'],
