@@ -101,6 +101,26 @@ export const PROVIDERS: Record<string, OfferProvider> = {
   },
 }
 
+/** Универсальный трекер: подходит для своих ссылок и сетей без адаптера. */
+export const GENERIC_PROVIDER: OfferProvider = {
+  code: 'generic',
+  title: 'Партнёр',
+  token: () => process.env.POSTBACK_TOKEN_GENERIC || '',
+  buildTrackingUrl: (offer, clickId) =>
+    withParams(offer.landingUrl, { subid: clickId, sub_id: clickId, utm_source: 'jobino' }),
+  parsePostback: (params) => {
+    const clickId = params.subid || params.sub_id || params.click_id
+    if (!clickId) return null
+    return {
+      clickId,
+      status: generic(params.status || ''),
+      payout: Number(params.amount || params.payout || 0) || 0,
+      raw: params,
+    }
+  },
+}
+
 export function provider(code: string): OfferProvider | null {
-  return PROVIDERS[code] || null
+  // Неизвестная сеть или своя ссылка — всё равно подставляем клик и метку источника
+  return PROVIDERS[code] || GENERIC_PROVIDER
 }
