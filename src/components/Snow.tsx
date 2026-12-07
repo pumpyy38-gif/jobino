@@ -15,9 +15,13 @@ type Flake = {
 
 /**
  * Медленно падающий снег поверх страницы: canvas, ~70 снежинок, без влияния
- * на клики (pointer-events: none). Отключается при prefers-reduced-motion,
- * на узких экранах частиц меньше, чтобы не грузить телефоны.
+ * на клики (pointer-events: none). Идёт только первые SHOW_MS миллисекунд
+ * после загрузки и плавно гаснет, чтобы не отвлекать при чтении вакансий.
+ * Отключается при prefers-reduced-motion, на узких экранах частиц меньше.
  */
+const SHOW_MS = 5000
+const FADE_MS = 700
+
 export function Snow() {
   const ref = useRef<HTMLCanvasElement | null>(null)
 
@@ -30,6 +34,7 @@ export function Snow() {
     if (!ctx) return
 
     let raf = 0
+    let started = 0
     let w = 0
     let h = 0
     let dpr = 1
@@ -63,7 +68,16 @@ export function Snow() {
       if (flakes.length !== target) flakes = make(target)
     }
 
-    const draw = () => {
+    const draw = (now: number) => {
+      if (!started) started = now
+      const elapsed = now - started
+      // после SHOW_MS снег гаснет и полностью останавливается
+      const fade = elapsed <= SHOW_MS ? 1 : Math.max(0, 1 - (elapsed - SHOW_MS) / FADE_MS)
+      if (fade === 0) {
+        ctx.clearRect(0, 0, w, h)
+        canvas.style.display = 'none'
+        return
+      }
       ctx.clearRect(0, 0, w, h)
       for (const f of flakes) {
         f.phase += 0.01
@@ -79,7 +93,7 @@ export function Snow() {
 
         // мягкая голубая тень: белая снежинка остаётся видимой и на белом фоне
         ctx.save()
-        ctx.globalAlpha = f.alpha
+        ctx.globalAlpha = f.alpha * fade
         ctx.shadowColor = 'rgba(74, 112, 168, 0.65)'
         ctx.shadowBlur = 4
         ctx.fillStyle = '#ffffff'
@@ -89,7 +103,7 @@ export function Snow() {
         ctx.restore()
 
         ctx.beginPath()
-        ctx.globalAlpha = Math.min(1, f.alpha * 1.15)
+        ctx.globalAlpha = Math.min(1, f.alpha * 1.15) * fade
         ctx.strokeStyle = 'rgba(104, 140, 190, 1)'
         ctx.lineWidth = 0.9
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
@@ -100,7 +114,7 @@ export function Snow() {
     }
 
     resize()
-    draw()
+    raf = window.requestAnimationFrame(draw)
     window.addEventListener('resize', resize)
 
     return () => {
