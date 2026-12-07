@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.github
+data
+*.log
+*.png
+!public/**/*.png
+*.md
+.env
+.env.local

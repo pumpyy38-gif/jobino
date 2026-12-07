@@ -1,0 +1,12 @@
+node_modules/
+.next/
+data/
+import.log
+.env.local
+.env
+*.log
+.DS_Store
+/*.png
+/*.jpg
+/*.html
+.DS_Store
