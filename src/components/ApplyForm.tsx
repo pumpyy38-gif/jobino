@@ -106,7 +106,8 @@ export function ApplyForm({ vacancyId, cityName, vacancyTitle, compact }: Props)
       <label className="checkbox">
         <input type="checkbox" name="consent" required />
         <span>
-          Согласен на обработку персональных данных и принимаю{' '}
+          Согласен на обработку персональных данных и на передачу моего имени и телефона работодателю или
+          партнёрской сети по этой вакансии. Принимаю{' '}
           <Link href="/policy">политику конфиденциальности</Link>
         </span>
       </label>

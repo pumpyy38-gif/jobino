@@ -10,3 +10,4 @@ import.log
 /*.jpg
 /*.html
 .DS_Store
+tsconfig.tsbuildinfo

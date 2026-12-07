@@ -8,6 +8,7 @@ import { prepositional } from '@/lib/cities'
 import { matchProfession } from '@/lib/professions'
 import { buildTags } from '@/lib/tags'
 import { recomputeStats } from '@/lib/stats'
+import { findDiscrimination, discriminationError } from '@/lib/moderation'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -42,6 +43,10 @@ export async function POST(req: Request) {
   if (!description) return json({ error: 'Добавьте описание' }, 400)
   if (link && !/^https?:\/\//i.test(link)) return json({ error: 'Ссылка должна начинаться с http:// или https://' }, 400)
   if (salaryFrom && salaryTo && salaryTo < salaryFrom) return json({ error: 'Зарплата «до» меньше, чем «от»' }, 400)
+
+  // ТК РФ: нельзя публиковать требования по полу, возрасту, национальности и т. п.
+  const banned = findDiscrimination(title, description, companyName)
+  if (banned.length > 0) return json({ error: discriminationError(banned), fields: banned }, 400)
 
   // Картинка: сохраняем в data/uploads и отдаём через /api/uploads/<файл>
   let imageUrl: string | null = null

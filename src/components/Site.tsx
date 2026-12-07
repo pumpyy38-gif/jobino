@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { IconBriefcase, IconSearch, IconPin, IconChart, IconUser } from './Icons'
 import { Nav } from './Nav'
+import { OPERATOR } from '@/lib/legal'
 import { CityButton } from './CityButton'
 
 export const SITE_NAME = process.env.SITE_NAME || 'JOBINO'
@@ -82,6 +83,15 @@ export function Footer() {
               <li><Link href="/policy#ads">О партнёрских предложениях</Link></li>
             </ul>
           </div>
+        </div>
+        <div className="footer-legal">
+          <span>
+            Владелец сайта: {OPERATOR.name}
+            {OPERATOR.inn ? ` · ИНН ${OPERATOR.inn}` : ''}
+          </span>
+          <span>
+            Обращения: <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>
+          </span>
         </div>
         <p className="disclaimer">
           {SITE_NAME} — агрегатор вакансий. Вакансии размещаются партнёрскими программами и работодателями: сайт
