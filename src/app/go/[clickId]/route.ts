@@ -26,8 +26,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ clickId: string
   let vacancyLanding = ''
   let vacancyProvider = ''
 
-  if (/^v\d+$/.test(raw)) {
-    vacancyId = raw.slice(1)
+  // Поддерживаем и /go/v123, и короткий /go/123 (и go.jobino.ru/123)
+  if (/^v\d+$/.test(raw) || /^\d+$/.test(raw)) {
+    vacancyId = raw.replace(/^v/, '')
     const v = await q1<{ city_slug: string; prof_slug: string | null; provider_code: string | null; url_original: string | null }>(
       `select ci.slug as city_slug, p.slug as prof_slug, v.provider_code, v.url_original
        from vacancies v left join cities ci on ci.id = v.city_id left join professions p on p.id = v.profession_id

@@ -56,7 +56,10 @@ export function LinksEditor({ rows }: { rows: LinkRow[] }) {
                 <div style={{ fontWeight: 600 }}>{r.title}</div>
                 <div className="small muted">
                   {r.city || '—'} · {r.provider || 'партнёр'} ·{' '}
-                  {r.active ? 'опубликована' : 'скрыта'}
+                  {r.active ? 'опубликована' : 'скрыта'} ·{' '}
+                  <a href={`/go/${r.id}`} target="_blank" rel="noreferrer">
+                    /go/{r.id}
+                  </a>
                 </div>
               </div>
               <a href={`/admin/vacancies/${r.id}/edit`} className="btn btn-outline btn-sm">
