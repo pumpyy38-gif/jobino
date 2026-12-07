@@ -82,6 +82,7 @@ export function Footer() {
               <li><Link href="/policy">Политика конфиденциальности</Link></li>
               <li><Link href="/policy#consent">Согласие на обработку данных</Link></li>
               <li><Link href="/policy#ads">О партнёрских предложениях</Link></li>
+              <li><Link href="/credits">Фото и лицензии</Link></li>
             </ul>
           </div>
         </div>

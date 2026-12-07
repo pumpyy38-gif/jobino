@@ -113,7 +113,7 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-            <Link href="/poisk" className="promo-tile">
+            <Link href="/poisk" className="promo-tile has-photo" style={{ backgroundImage: "url('/images/work-warehouse.jpg')" }}>
               <span>
                 <b>{totals.vacancies >= 100 ? `Более ${new Intl.NumberFormat('ru-RU').format(totals.vacancies)} вакансий` : 'Работа по всей России'}</b>
                 <span className="block">Курьеры, склад, торговля, производство, медицина — с фильтрами по городу и графику.</span>
@@ -185,7 +185,7 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-            <Link href="/employer" className="promo-tile promo-orange">
+            <Link href="/employer" className="promo-tile promo-orange has-photo" style={{ backgroundImage: "url('/images/work-build.jpg')" }}>
               <span>
                 <b>Хочу в этот блок</b>
                 <span className="mt-6 block">Разместите вакансию — покажем соискателям в вашем городе.</span>
@@ -212,6 +212,11 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
+            <Link href="/poisk" className="mini mini-all">
+              <span className="money">Все вакансии</span>
+              <span className="name">Подборка по фильтрам</span>
+              <span className="where">город, график, зарплата</span>
+            </Link>
           </div>
         </section>
       )}
@@ -249,12 +254,16 @@ export default async function HomePage() {
           <div className="news-grid">
             {posts.slice(0, 3).map((post, i) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="news-card">
-                <span className={`news-cover cover-${(i % 4) + 1}`} aria-hidden="true" />
+                <span
+                  className="news-cover"
+                  aria-hidden="true"
+                  style={{ backgroundImage: `url('${['/images/work-shop.jpg', '/images/work-factory.jpg', '/images/work-med.jpg'][i % 3]}')` }}
+                />
                 <b>{post.title}</b>
                 <span className="small muted">{post.excerpt}</span>
               </Link>
             ))}
-            <Link href="/blog" className="know-card">
+            <Link href="/blog" className="know-card on-photo" style={{ backgroundImage: "url('/images/work-warehouse.jpg')" }}>
               <b>База знаний</b>
               <span className="small">Как устроиться на вахту, какие документы нужны, сколько платят — короткие разборы без воды.</span>
               <span className="know-tags">

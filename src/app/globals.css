@@ -696,10 +696,21 @@ p:last-child { margin-bottom: 0; }
   background: radial-gradient(120% 130% at 100% 0%, #7c6bff 0%, #0c55fe 55%, #0a3fc0 100%);
 }
 .promo-tile b { display: block; font-size: 21px; line-height: 1.18; letter-spacing: -0.02em; }
-.promo-tile .block { display: block; font-size: 13px; color: rgba(255, 255, 255, 0.86); margin-top: 8px; }
+.promo-tile .block { display: block; font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.92); margin-top: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
 .promo-tile .btn { align-self: flex-start; background: #fff; color: var(--accent-ink); border: 0; }
 .promo-orange { background: radial-gradient(120% 130% at 100% 0%, #ffb766 0%, #f5822a 55%, #d9631a 100%); }
 .promo-orange .btn { color: #a2430c; }
+
+/* фото-подложка у промо-плиток */
+.promo-tile.has-photo { background-size: cover; background-position: center; position: relative; overflow: hidden; }
+.promo-tile.has-photo::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(150deg, rgba(5, 18, 36, 0.94) 0%, rgba(10, 60, 150, 0.74) 100%);
+}
+.promo-tile.has-photo > * { position: relative; z-index: 1; }
+.promo-orange.has-photo::before {
+  background: linear-gradient(150deg, rgba(58, 20, 0, 0.92) 0%, rgba(205, 100, 26, 0.74) 100%);
+}
 
 .company-card {
   display: flex; align-items: center; gap: 12px; padding: 14px 16px;
@@ -718,7 +729,10 @@ p:last-child { margin-bottom: 0; }
 }
 .news-card:hover { border-color: #b9d0ff; box-shadow: 0 8px 22px rgba(20, 23, 28, 0.06); }
 .news-card b { font-size: 14.5px; line-height: 1.35; }
-.news-cover { display: block; height: 96px; border-radius: 12px; position: relative; overflow: hidden; }
+.news-cover {
+  display: block; height: 108px; border-radius: 12px; position: relative; overflow: hidden;
+  background-size: cover; background-position: center;
+}
 .news-cover::after {
   content: ''; position: absolute; inset: 0;
   background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
@@ -734,6 +748,18 @@ p:last-child { margin-bottom: 0; }
   border-radius: 16px; background: var(--surface); border: 1px dashed #c9d3e4;
 }
 .know-card b { font-size: 15px; }
+.know-card.on-photo {
+  position: relative; overflow: hidden; border: 0; color: #fff;
+  background-size: cover; background-position: center;
+}
+.know-card.on-photo::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(5, 18, 36, 0.93) 0%, rgba(10, 60, 150, 0.82) 100%);
+}
+.know-card.on-photo > * { position: relative; z-index: 1; }
+.know-card.on-photo .small { color: rgba(255, 255, 255, 0.82); }
+.know-card.on-photo .know-tags span { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+.know-card.on-photo .know-link { color: #fff; }
 .know-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .know-tags span { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); }
 .know-link { margin-top: auto; font-size: 13px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
@@ -764,3 +790,6 @@ p:last-child { margin-bottom: 0; }
   .employer-cta { padding: 20px; }
   .employer-cta h2 { font-size: 22px; }
 }
+
+.mini-all { border-style: dashed; background: var(--surface); }
+.mini-all .money { color: var(--accent-ink); }
