@@ -20,6 +20,15 @@ const EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', '
 
 /** Создание вакансии вручную из админки: текст, ссылка, картинка с компьютера. */
 export async function POST(req: Request) {
+  try {
+    return await createVacancy(req)
+  } catch (e) {
+    console.error('vacancy create failed', e)
+    return json({ error: `Не удалось сохранить: ${(e as Error).message}` }, 500)
+  }
+}
+
+async function createVacancy(req: Request) {
   let form: FormData
   try {
     form = await req.formData()
@@ -160,6 +169,15 @@ export async function DELETE(req: Request) {
 
 /** Правка вакансии из админки: поля формы + ссылка для отклика и картинка. */
 export async function PATCH(req: Request) {
+  try {
+    return await updateVacancy(req)
+  } catch (e) {
+    console.error('vacancy update failed', e)
+    return json({ error: `Не удалось сохранить: ${(e as Error).message}` }, 500)
+  }
+}
+
+async function updateVacancy(req: Request) {
   const url = new URL(req.url)
   const id = Number(url.searchParams.get('id'))
   if (!id) return json({ error: 'Не указана вакансия' }, 400)

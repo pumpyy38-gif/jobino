@@ -47,9 +47,15 @@ export function AdminVacancyForm({
     try {
       const url = vacancyId ? `/api/admin/vacancies?id=${vacancyId}` : '/api/admin/vacancies'
       const res = await fetch(url, { method: vacancyId ? 'PATCH' : 'POST', body: fd })
-      const json = await res.json().catch(() => ({}))
+      const raw = await res.text()
+      let json: { error?: string; url?: string } = {}
+      try {
+        json = JSON.parse(raw)
+      } catch {
+        json = { error: `Сервер вернул ошибку ${res.status}. Попробуйте ещё раз или проверьте размер картинки (до 5 МБ).` }
+      }
       if (!res.ok) {
-        setError(json?.error || 'Не удалось сохранить вакансию')
+        setError(json?.error || `Не удалось сохранить вакансию (код ${res.status})`)
         setState('error')
         return
       }

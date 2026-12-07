@@ -34,6 +34,7 @@ fi
 
 echo "== 4. Каталоги =="
 mkdir -p "$APP_DIR"/backups "$APP_DIR"/data/uploads
+chown -R 100:101 "$APP_DIR/data/uploads" 2>/dev/null || true
 cd "$APP_DIR"
 
 if [ ! -f .env ]; then
