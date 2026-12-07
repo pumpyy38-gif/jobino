@@ -6,6 +6,24 @@ import { pageMeta } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
+/** Обложка по теме статьи — чтобы фото совпадало с содержанием. */
+function coverFor(slug: string, idx: number): string {
+  const m: [string, string][] = [
+    ['medsestr', '/images/work-med.jpg'],
+    ['sklad', '/images/work-warehouse.jpg'],
+    ['voditel', '/images/work-factory.jpg'],
+    ['vahta', '/images/work-factory.jpg'],
+    ['kurer', '/images/work-shop.jpg'],
+    ['podrabotka', '/images/work-shop.jpg'],
+    ['ryadom', '/images/work-build.jpg'],
+    ['sobesedovanie', '/images/work-warehouse.jpg'],
+    ['zarplat', '/images/work-factory.jpg'],
+    ['medknizhka', '/images/work-med.jpg'],
+  ]
+  for (const [key, img] of m) if (slug.includes(key)) return img
+  return COVERS[idx % COVERS.length]
+}
+
 const COVERS = [
   '/images/work-warehouse.jpg',
   '/images/work-factory.jpg',
@@ -39,7 +57,7 @@ export default async function BlogPage() {
                 className={`post-cover post-cover-${(idx % 4) + 1}`}
                 aria-hidden="true"
                 style={{
-                  backgroundImage: `url('${COVERS[idx % COVERS.length]}')`,
+                  backgroundImage: `url('${coverFor(p.slug, idx)}')`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 }}

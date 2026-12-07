@@ -795,4 +795,4 @@ p:last-child { margin-bottom: 0; }
 .mini-all { border-style: dashed; background: var(--surface); }
 .mini-all .money { color: var(--accent-ink); }
 
-.post-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(7,24,47,.25), rgba(7,24,47,.05)); }
+.post-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(7,24,47,.42), rgba(7,24,47,.18)); }
