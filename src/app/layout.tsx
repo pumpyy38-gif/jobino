@@ -4,6 +4,7 @@ import { Header, Footer, MobileNav, SITE_NAME } from '@/components/Site'
 import { JsonLd, SITE_URL, organizationLd } from '@/lib/seo'
 import { CookieNotice } from '@/components/CookieNotice'
 import { Analytics } from '@/components/Analytics'
+import { Snow } from '@/components/Snow'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru">
       <body>
         <Header />
+        <Snow />
         <main className="main">{children}</main>
         <Footer />
         <MobileNav />

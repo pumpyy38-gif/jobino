@@ -1,3 +1,4 @@
+import { NewYearHat } from './NewYearHat'
 import Link from 'next/link'
 import { IconBriefcase, IconSearch, IconPin, IconChart, IconUser } from './Icons'
 import { Nav } from './Nav'
@@ -9,7 +10,10 @@ export const SITE_NAME = process.env.SITE_NAME || 'JOBINO'
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={`${SITE_NAME} — на главную`}>
-      <img src="/logo-jobino.png" alt={SITE_NAME} className="logo-img" width={126} height={30} />
+      <span className="logo-wrap">
+        <img src="/logo-jobino.png" alt={SITE_NAME} className="logo-img" width={126} height={30} />
+        <NewYearHat />
+      </span>
     </Link>
   )
 }
