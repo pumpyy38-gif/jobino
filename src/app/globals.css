@@ -755,10 +755,11 @@ p:last-child { margin-bottom: 0; }
 }
 .know-card.on-photo::before {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(160deg, rgba(5, 18, 36, 0.86) 0%, rgba(8, 44, 112, 0.62) 100%);
+  background: linear-gradient(160deg, rgba(5, 18, 36, 0.72) 0%, rgba(8, 44, 112, 0.42) 100%);
 }
 .know-card.on-photo > * { position: relative; z-index: 1; }
-.know-card.on-photo .small { color: rgba(255, 255, 255, 0.82); }
+.know-card.on-photo .small { color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+.know-card.on-photo b { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .know-card.on-photo .know-tags span { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .know-card.on-photo .know-link { color: #fff; }
 .know-tags { display: flex; flex-wrap: wrap; gap: 6px; }
