@@ -113,7 +113,7 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-            <Link href="/poisk" className="promo-tile has-photo" style={{ backgroundImage: "url('/images/work-warehouse.jpg')" }}>
+            <Link href="/poisk" className="promo-tile has-photo" style={{ backgroundImage: "url('/images/work-warehouse-2.jpg')" }}>
               <span>
                 <b>{totals.vacancies >= 100 ? `Более ${new Intl.NumberFormat('ru-RU').format(totals.vacancies)} вакансий` : 'Работа по всей России'}</b>
                 <span className="block">Курьеры, склад, торговля, производство, медицина — с фильтрами по городу и графику.</span>
@@ -185,7 +185,7 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-            <Link href="/employer" className="promo-tile promo-orange has-photo" style={{ backgroundImage: "url('/images/work-build.jpg')" }}>
+            <Link href="/employer" className="promo-tile promo-orange has-photo" style={{ backgroundImage: "url('/images/work-build-2.jpg')" }}>
               <span>
                 <b>Хочу в этот блок</b>
                 <span className="mt-6 block">Разместите вакансию — покажем соискателям в вашем городе.</span>
@@ -257,13 +257,13 @@ export default async function HomePage() {
                 <span
                   className="news-cover"
                   aria-hidden="true"
-                  style={{ backgroundImage: `url('${['/images/work-shop.jpg', '/images/work-factory.jpg', '/images/work-med.jpg'][i % 3]}')` }}
+                  style={{ backgroundImage: `url('${['/images/work-shop-2.jpg', '/images/work-courier-2.jpg', '/images/work-med-2.jpg'][i % 3]}')` }}
                 />
                 <b>{post.title}</b>
                 <span className="small muted">{post.excerpt}</span>
               </Link>
             ))}
-            <Link href="/blog" className="know-card on-photo" style={{ backgroundImage: "url('/images/work-warehouse.jpg')" }}>
+            <Link href="/blog" className="know-card on-photo" style={{ backgroundImage: "url('/images/work-warehouse-3.jpg')" }}>
               <b>База знаний</b>
               <span className="small">Как устроиться на вахту, какие документы нужны, сколько платят — короткие разборы без воды.</span>
               <span className="know-tags">

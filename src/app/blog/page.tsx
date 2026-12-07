@@ -9,27 +9,27 @@ export const dynamic = 'force-dynamic'
 /** Обложка по теме статьи — чтобы фото совпадало с содержанием. */
 function coverFor(slug: string, idx: number): string {
   const m: [string, string][] = [
-    ['medsestr', '/images/work-med.jpg'],
-    ['sklad', '/images/work-warehouse.jpg'],
-    ['voditel', '/images/work-factory.jpg'],
-    ['vahta', '/images/work-factory.jpg'],
-    ['kurer', '/images/work-shop.jpg'],
-    ['podrabotka', '/images/work-shop.jpg'],
-    ['ryadom', '/images/work-build.jpg'],
-    ['sobesedovanie', '/images/work-warehouse.jpg'],
-    ['zarplat', '/images/work-factory.jpg'],
-    ['medknizhka', '/images/work-med.jpg'],
+    ['medsestr', '/images/work-med-2.jpg'],
+    ['medknizhka', '/images/work-med-2.jpg'],
+    ['sklad', '/images/work-warehouse-2.jpg'],
+    ['sobesedovanie', '/images/work-warehouse-2.jpg'],
+    ['voditel', '/images/work-build-2.jpg'],
+    ['vahta', '/images/work-warehouse-3.jpg'],
+    ['zarplat', '/images/work-warehouse-2.jpg'],
+    ['kurer', '/images/work-courier-2.jpg'],
+    ['podrabotka', '/images/work-courier-2.jpg'],
+    ['ryadom', '/images/work-shop-2.jpg'],
   ]
   for (const [key, img] of m) if (slug.includes(key)) return img
   return COVERS[idx % COVERS.length]
 }
 
 const COVERS = [
-  '/images/work-warehouse.jpg',
-  '/images/work-factory.jpg',
-  '/images/work-shop.jpg',
-  '/images/work-med.jpg',
-  '/images/work-build.jpg',
+  '/images/work-warehouse-2.jpg',
+  '/images/work-shop-2.jpg',
+  '/images/work-med-2.jpg',
+  '/images/work-build-2.jpg',
+  '/images/work-courier-2.jpg',
 ]
 
 export const metadata = pageMeta({

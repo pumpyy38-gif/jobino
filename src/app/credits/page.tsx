@@ -9,42 +9,49 @@ export const metadata = pageMeta({
 
 const PHOTOS = [
   {
-    file: 'work-warehouse.jpg',
+    file: 'work-warehouse-2.jpg',
     use: 'Склад и логистика',
-    author: 'USDAgov',
+    author: 'USDA / FNS',
     license: 'Public domain',
-    source: 'https://commons.wikimedia.org/wiki/File:Harvest_(20130920-OC-LSC-0112).jpg',
+    source:
+      'https://commons.wikimedia.org/wiki/File:The_Emergency_Food_Assistance_Program_(TEFAP)_(20250110-USDA-FNS-UNK-014).jpg',
   },
   {
-    file: 'work-factory.jpg',
-    use: 'Производство',
-    author: 'Shixart1985',
-    license: 'CC BY 2.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Worker_operates_machine_in_factory_to_process_material.jpg',
+    file: 'work-warehouse-3.jpg',
+    use: 'Склад, база знаний',
+    author: 'USDA / FNS',
+    license: 'Public domain',
+    source: 'https://commons.wikimedia.org/wiki/File:Pennsylvania_Food_Bank_(20241017-USDA-FNS-CDP-1070).jpg',
   },
   {
-    file: 'work-shop.jpg',
+    file: 'work-courier-2.jpg',
+    use: 'Доставка и курьеры',
+    author: 'Wikimedia Commons',
+    license: 'CC BY 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Bicycle_Courier_During_Winter_Storm.jpg',
+  },
+  {
+    file: 'work-shop-2.jpg',
     use: 'Торговля',
-    author: 'Wolfmann',
+    author: 'Wikimedia Commons',
     license: 'CC BY-SA 4.0',
-    source:
-      'https://commons.wikimedia.org/wiki/File:REMA_1000_Supermarket_interior_grocery_store_T%C3%B8nsberg,_Norway_2017-11-03_cashier_checkout_a.jpg',
+    source: 'https://commons.wikimedia.org/wiki/File:A_cashier_cashing_out_the_customers_goods.jpg',
   },
   {
-    file: 'work-med.jpg',
+    file: 'work-med-2.jpg',
     use: 'Медицина',
-    author: 'Pittigrilli',
-    license: 'CC BY-SA 4.0',
+    author: 'US Army / Fort Belvoir Community Hospital',
+    license: 'Public domain',
     source:
-      'https://commons.wikimedia.org/wiki/File:Patient_lying_in_bed_in_intensive_care_unit_of_hospital_with_apparatuses_and_hemodialysis_machine.jpg',
+      'https://commons.wikimedia.org/wiki/File:Fort_Belvoir_Community_Hospital_astounds_with_groundbreaking_technology_and_devotion_to_patient_care_120530-A-AJ780-011.jpg',
   },
   {
-    file: 'work-build.jpg',
+    file: 'work-build-2.jpg',
     use: 'Строительство',
-    author: 'Grand Canyon NPS',
-    license: 'CC BY 2.0',
+    author: 'Fons Heijnsbroek',
+    license: 'CC0',
     source:
-      'https://commons.wikimedia.org/wiki/File:Grand_Canyon_NP-_Demolition_of_Maswik_South_Lodging_Complex_1165_-_47990656061.jpg',
+      'https://commons.wikimedia.org/wiki/File:Construction_workers_are_watching_and_controlling_the_sheet_piling_in_the_old_quay_of_the_canal_street_Nieuwe_Herengracht_in_Amsterdam_downtown._The_quay_has_to_be_renovated_completely;_free_photo_Amsterdam,_Fons_Heijnsbroek_July_2022.tif',
   },
 ]
 
