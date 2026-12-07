@@ -710,7 +710,7 @@ p:last-child { margin-bottom: 0; }
 }
 .promo-tile.has-photo > * { position: relative; z-index: 1; }
 .promo-orange.has-photo::before {
-  background: linear-gradient(150deg, rgba(58, 20, 0, 0.92) 0%, rgba(205, 100, 26, 0.74) 100%);
+  background: linear-gradient(150deg, rgba(52, 17, 0, 0.94) 0%, rgba(196, 93, 22, 0.8) 100%);
 }
 
 .company-card {
@@ -755,7 +755,7 @@ p:last-child { margin-bottom: 0; }
 }
 .know-card.on-photo::before {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(160deg, rgba(5, 18, 36, 0.93) 0%, rgba(10, 60, 150, 0.82) 100%);
+  background: linear-gradient(160deg, rgba(5, 18, 36, 0.86) 0%, rgba(8, 44, 112, 0.62) 100%);
 }
 .know-card.on-photo > * { position: relative; z-index: 1; }
 .know-card.on-photo .small { color: rgba(255, 255, 255, 0.82); }
