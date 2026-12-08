@@ -44,7 +44,7 @@ export function CityList({ cities }: { cities: City[] }) {
       <div className="chips">
         {items.map((c) => (
           <Link key={c.slug} href={`/${c.slug}`} className="chip">
-            <IconPin size={14} /> {c.name} <span className="count">{c.vacancies_count}</span>
+            <IconPin size={14} /> {c.name}
           </Link>
         ))}
       </div>
@@ -55,7 +55,7 @@ export function CityList({ cities }: { cities: City[] }) {
           <div className="chips">
             {other.map((c) => (
               <Link key={c.slug} href={`/${c.slug}`} className="chip">
-                {c.name} <span className="count">{c.vacancies_count}</span>
+                {c.name}
               </Link>
             ))}
           </div>

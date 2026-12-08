@@ -66,7 +66,7 @@ export default async function SearchPage({
         <div className="chips" style={{ marginTop: 14 }}>
           {profs.map((p) => (
             <Link key={p.slug} href={`/poisk?q=${encodeURIComponent(p.name)}`} className="chip">
-              {p.name} <span className="count">{p.vacancies_count}</span>
+              {p.name}
             </Link>
           ))}
         </div>
