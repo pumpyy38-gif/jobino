@@ -1,0 +1,10 @@
+import { q, ensureSchema } from '../src/lib/db.ts'
+await ensureSchema()
+const profs = await q<{ slug: string; name: string }>(`select slug, name from professions order by id limit 30`)
+console.log('профессии:', profs.map(p => p.slug).join(', '))
+const cities = await q<{ slug: string; name: string }>(`select slug, name from cities where slug in ('rossiya','izhevsk','moskva')`)
+console.log('города:', JSON.stringify(cities))
+const vac = await q<{ id: number; title: string; source: string; provider_code: string | null }>(`select id, title, source, provider_code from vacancies order by id`)
+console.log('вакансии:', vac.length)
+for (const v of vac) console.log(' ', v.id, v.source, v.provider_code, v.title.slice(0, 50))
+process.exit(0)

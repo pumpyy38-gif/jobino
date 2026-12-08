@@ -107,7 +107,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
             <p className="sub" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {v.company_slug ? <Link href={`/company/${v.company_slug}`}>{v.company_name}</Link> : v.company_name}
               <span className="muted">·</span>
-              <span>{v.city_name}</span>
+              <span>{v.city_slug === 'rossiya' ? 'по всей России' : v.city_name}</span>
               <span className="muted">·</span>
               <span className="muted">опубликовано {fmtDate(v.published_at)}</span>
             </p>
@@ -194,7 +194,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
             <div className="side-list">
               <span style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 8px' }}>
                 <span className="muted">Город</span>
-                <span>{v.city_name}</span>
+                <span>{v.city_slug === 'rossiya' ? 'по всей России' : v.city_name}</span>
               </span>
               {v.schedule && (
                 <span style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 8px' }}>
