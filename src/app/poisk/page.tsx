@@ -101,7 +101,6 @@ export default async function SearchPage({
               {cities.slice(0, 10).map((c) => (
                 <Link key={c.slug} href={`/${c.slug}/vacancies`}>
                   <span>{c.name}</span>
-                  <span className="count">{c.vacancies_count}</span>
                 </Link>
               ))}
             </div>
