@@ -1,18 +1,9 @@
 import Link from 'next/link'
 import { SearchBar } from '@/components/SearchBar'
 import { IconArrow, IconBox, IconHammer, IconMed, IconShop, IconCup, IconTruck, IconBriefcase, IconCheck, IconChart, IconPin } from '@/components/Icons'
-import {
-  listCities,
-  popularProfessions,
-  latestVacancies,
-  siteTotals,
-  topSalaries,
-  topCompanies,
-  listPosts,
-} from '@/lib/queries'
+import { popularProfessions, latestVacancies, siteTotals, topSalaries, listPosts } from '@/lib/queries'
 import { fmtMoney, plural, timeAgo } from '@/lib/text'
 import { pageMeta } from '@/lib/seo'
-import { monogram } from '@/lib/ui'
 import { coverFor } from '@/lib/covers'
 
 export const dynamic = 'force-dynamic'
@@ -54,13 +45,11 @@ function money(v: { salary_from: number | null; salary_to: number | null }) {
 }
 
 export default async function HomePage() {
-  const [cities, professions, totals, fresh, salaries, companies, posts] = await Promise.all([
-    listCities(10),
+  const [professions, totals, fresh, salaries, posts] = await Promise.all([
     popularProfessions(8),
     siteTotals(),
     latestVacancies(8),
     topSalaries(3),
-    topCompanies(6),
     listPosts(),
   ])
 
@@ -139,9 +128,6 @@ export default async function HomePage() {
               <span className="tile-ico">{SLUG_ICON[p.slug] || CATEGORY_ICON[p.category] || <IconBriefcase size={22} />}</span>
               <span>
                 <b>{p.name}</b>
-                <span>
-                  {p.vacancies_count} {plural(p.vacancies_count, ['вакансия', 'вакансии', 'вакансий'])}
-                </span>
               </span>
             </Link>
           ))}
@@ -169,36 +155,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {companies.length > 0 && (
-        <section className="section">
-          <div className="section-head">
-            <h2>Компании, которые нанимают</h2>
-            <Link href="/poisk">Все вакансии <IconArrow size={14} /></Link>
-          </div>
-          <div className="rail">
-            {companies.slice(0, 3).map((c) => (
-              <Link key={c.slug} href={`/company/${c.slug}`} className="company-card">
-                <span className="logo-tile logo-tile-mono" style={{ background: monogram(c.name).color }} aria-hidden="true">
-                  {monogram(c.name).letter}
-                </span>
-                <span className="company-info">
-                  <b>{c.name}</b>
-                  <span className="muted small">
-                    {c.vacancies_count} {plural(c.vacancies_count, ['вакансия', 'вакансии', 'вакансий'])}
-                  </span>
-                </span>
-              </Link>
-            ))}
-            <Link href="/employer" className="promo-tile promo-orange has-photo" style={{ backgroundImage: "url('/images/work-build-2.jpg')" }}>
-              <span>
-                <b>Хочу в этот блок</b>
-                <span className="mt-6 block">Разместите вакансию — покажем соискателям в вашем городе.</span>
-              </span>
-              <span className="btn btn-sm">Разместить</span>
-            </Link>
-          </div>
-        </section>
-      )}
 
       {restJobs.length > 0 && (
         <section className="section">
@@ -312,19 +268,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <h2>Города</h2>
-          <Link href="/goroda">Все города <IconArrow size={14} /></Link>
-        </div>
-        <div className="chips">
-          {cities.map((c) => (
-            <Link key={c.slug} href={`/${c.slug}`} className="chip">
-              {c.name} <span className="count">{c.vacancies_count}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
     </div>
   )
 }
