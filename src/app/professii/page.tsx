@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { q } from '@/lib/db'
 import { Breadcrumbs } from '@/components/Site'
 import { pageMeta } from '@/lib/seo'
+import { plural } from '@/lib/text'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +44,7 @@ export default async function ProfessionsPage() {
             <Link key={r.slug} href={`/professii/${r.slug}`} className="card" style={{ display: 'block', textDecoration: 'none' }}>
               <b>{r.name}</b>
               <div className="small muted" style={{ marginTop: 6 }}>
-                {r.n} вакансий{r.med ? ` · медиана ${fmt(Math.round(Number(r.med)))} ₽` : ''}
+                {r.n} {plural(r.n, ['вакансия', 'вакансии', 'вакансий'])}{r.med ? ` · медиана ${fmt(Math.round(Number(r.med)))} ₽` : ''}
               </div>
             </Link>
           ))}

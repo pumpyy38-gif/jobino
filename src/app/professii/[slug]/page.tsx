@@ -78,10 +78,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const data = await loadProfession(slug)
   if (!data) return { title: 'Профессия не найдена' }
   const { prof, stats } = data
+  const total = stats?.total ?? 0
   const med = stats?.med ? `медиана ${fmtMoney(Math.round(Number(stats.med)))} ₽` : 'актуальные зарплаты'
   return pageMeta({
-    title: `Работа ${instr(prof.slug, prof.name)} в России — ${stats?.total ?? 0} вакансий, ${med}`,
-    description: `Вакансии ${instr(prof.slug, prof.name)} по России: ${stats?.total ?? 0} предложений, ${med}. Требования, график и отклик без резюме.`,
+    title: `Работа ${instr(prof.slug, prof.name)} в России — ${total} ${plural(total, ['вакансия', 'вакансии', 'вакансий'])}, ${med}`,
+    description: `Вакансии ${instr(prof.slug, prof.name)} по России: ${total} ${plural(total, ['предложение', 'предложения', 'предложений'])}, ${med}. Требования, график и отклик без резюме.`,
     path: `/professii/${prof.slug}`,
   })
 }
