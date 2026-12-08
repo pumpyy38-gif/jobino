@@ -19,9 +19,11 @@ export async function GET() {
     description: string
     published_at: string
   }>(
-    `select v.id::text as id, v.title, v.company_name, ci.slug as city_slug, ci.name as city_name,
+    `select v.id::text as id, v.title, c.name as company_name, ci.slug as city_slug, ci.name as city_name,
             v.description, v.published_at
-     from vacancies v join cities ci on ci.id = v.city_id
+     from vacancies v
+     join cities ci on ci.id = v.city_id
+     left join companies c on c.id = v.company_id
      where v.status = 'active'
      order by v.published_at desc
      limit 25`,
