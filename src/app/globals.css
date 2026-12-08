@@ -827,3 +827,6 @@ p:last-child { margin-bottom: 0; }
   pointer-events: none; z-index: 65;
 }
 @media print { .snow { display: none; } }
+
+.rail-logo { width: 34px; height: 34px; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 3px; margin-bottom: 8px; display: block; }
+.mini-logo { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 2px; display: inline-block; margin-bottom: 2px; }

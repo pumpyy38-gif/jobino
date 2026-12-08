@@ -103,6 +103,9 @@ export default async function HomePage() {
           <div className="rail">
             {dayJobs.map((v) => (
               <Link key={v.id} href={`/${v.city_slug}/vacancy/${v.id}`} className="rail-card">
+                {v.image_url ? (
+                  <img className="rail-logo" src={v.image_url} alt="" width={34} height={34} loading="lazy" />
+                ) : null}
                 <span className="rail-money">{money(v)}</span>
                 <span className="rail-title">{v.title}</span>
                 <span className="rail-meta">
@@ -206,6 +209,9 @@ export default async function HomePage() {
           <div className="grid grid-4">
             {restJobs.map((v) => (
               <Link key={v.id} href={`/${v.city_slug}/vacancy/${v.id}`} className="mini">
+                {v.image_url ? (
+                  <img className="mini-logo" src={v.image_url} alt="" width={26} height={26} loading="lazy" />
+                ) : null}
                 <span className="money">{money(v)}</span>
                 <span className="name">{v.title}</span>
                 <span className="where">
