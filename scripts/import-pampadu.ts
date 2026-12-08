@@ -1,10 +1,9 @@
 /**
- * Импорт вакансий из партнёрского кабинета Pampadu.
+ * Импорт вакансий Pampadu в базу JOBINO.
  *
- * Данные лежат в data/pampadu-feed.json — их собирает агент из кабинета
- * (каталог «Вакансии» → карточка оффера → «Открыть лендинг» отдаёт
- * трекинговую ссылку trk.ppdu.ru с erid). Скрипт только раскладывает
- * их в базу: компании, города, профессии, вакансии с партнёрской ссылкой.
+ * Данные: data/pampadu-feed.json (собирается scripts/build-pampadu-feed.py из
+ * выгрузки кабинета). Скрипт раскладывает офферы в компании, города, профессии
+ * и вакансии, ставит партнёрскую ссылку и локальный логотип.
  *
  * Запуск: npx tsx scripts/import-pampadu.ts   (сервер предварительно остановить)
  */
@@ -21,8 +20,12 @@ type FeedItem = {
   profession: string
   city: string
   schedule: string
-  payout: number
+  salary_from: number | null
+  salary_to: number | null
+  salary_period: string | null
   description: string
+  logo?: string | null
+  logo_local?: string | null
   url: string
 }
 
@@ -74,6 +77,9 @@ for (const item of feed) {
   const hash = createHash('sha1')
     .update(`${item.title}|${item.company}|${item.city}|${item.description.slice(0, 120)}`)
     .digest('hex')
+  const fullText = `${item.title} ${item.company} ${item.description}`
+  const image = item.logo_local || null
+  const period = item.salary_period || 'month'
 
   const exists = await q1<{ id: number }>(
     `select id from vacancies where source = 'pampadu' and external_id = $1`,
@@ -84,12 +90,15 @@ for (const item of feed) {
     await exec(
       `update vacancies set
          title = $2, description = $3, city_id = $4, profession_id = $5, company_id = $6,
-         schedule = $7, url_original = $8, status = 'active', provider_code = 'pampadu',
-         content_hash = $9, search_tsv = to_tsvector('russian', $10),
+         salary_from = $7, salary_to = $8, salary_period = $9, schedule = $10,
+         url_original = $11, image_url = coalesce($12, image_url), status = 'active',
+         provider_code = 'pampadu', content_hash = $13,
+         search_tsv = to_tsvector('russian', $14),
          expires_at = now() + interval '60 days', updated_at = now()
        where id = $1`,
-      [exists.id, item.title, item.description, city, prof, cid, item.schedule, item.url, hash,
-       `${item.title} ${item.company} ${item.description}`],
+      [exists.id, item.title, item.description, city, prof, cid,
+       item.salary_from, item.salary_to, period, item.schedule,
+       item.url, image, hash, fullText],
     )
     updated++
   } else {
@@ -97,26 +106,27 @@ for (const item of feed) {
       `insert into vacancies
          (source, external_id, provider_code, title, description, city_id, profession_id, company_id,
           salary_from, salary_to, salary_period, schedule, employment, is_remote,
-          published_at, expires_at, status, url_original, tags, content_hash, search_tsv)
-       values ('pampadu', $1, 'pampadu', $2, $3, $4, $5, $6, null, null, 'month', $7,
-               'Полная занятость', false, now(), now() + interval '60 days', 'active', $8,
-               '{}'::text[], $9, to_tsvector('russian', $10))`,
-      [item.oid, item.title, item.description, city, prof, cid, item.schedule, item.url, hash,
-       `${item.title} ${item.company} ${item.description}`],
+          published_at, expires_at, status, url_original, image_url, tags, content_hash, search_tsv)
+       values ('pampadu', $1, 'pampadu', $2, $3, $4, $5, $6, $7, $8, $9, $10, 'Полная занятость', false,
+               now(), now() + interval '60 days', 'active', $11, $12, '{}'::text[], $13,
+               to_tsvector('russian', $14))`,
+      [item.oid, item.title, item.description, city, prof, cid,
+       item.salary_from, item.salary_to, period, item.schedule,
+       item.url, image, hash, fullText],
     )
     created++
   }
 }
 
-// Старые демо-вакансии из прошлого сида — гасим, чтобы не висели без ссылок
-const stale = await exec(
+// гасим всё, чего нет в свежем фиде: закрытые офферы и старые демо-вакансии
+await exec(
   `update vacancies set status = 'removed', updated_at = now()
-   where source in ('partner', 'pampadu')
-     and external_id <> all($1::text[])
-     and status = 'active'`,
+   where status = 'active'
+     and source in ('partner', 'pampadu')
+     and external_id <> all($1::text[])`,
   [feed.map((f) => f.oid)],
 )
 
 await recomputeStats()
-console.log(`Создано: ${created}, обновлено: ${updated}, скрыто старых: ${stale ?? 0}`)
+console.log(`Создано: ${created}, обновлено: ${updated}, всего в фиде: ${feed.length}`)
 process.exit(0)

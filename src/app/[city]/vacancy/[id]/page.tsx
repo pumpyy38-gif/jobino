@@ -6,6 +6,7 @@ import { VacancyList } from '@/components/VacancyCard'
 import { ApplyForm } from '@/components/ApplyForm'
 import { salaryLabel, TAGS, monogram } from '@/lib/ui'
 import { fmtDate, plural, timeAgo, truncate } from '@/lib/text'
+import { Article } from '@/lib/md'
 import { JsonLd, breadcrumbLd, jobPostingLd, pageMeta, abs } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -128,12 +129,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
           <div className="card" style={{ padding: 20 }}>
             <h2 style={{ fontSize: 17, marginBottom: 10 }}>Описание вакансии</h2>
             <div className="prose" style={{ fontSize: 15.5 }}>
-              {v.description
-                .split(/\n{2,}/)
-                .filter(Boolean)
-                .map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <Article body={v.description} />
             </div>
           </div>
 
