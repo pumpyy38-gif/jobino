@@ -98,7 +98,6 @@ export function CityCombo({
               onMouseDown={() => pick(c)}
             >
               <span>{c.name}</span>
-              <span className="muted">{c.vacancies_count}</span>
             </div>
           ))}
           {!items.length && <div className="combo-empty">Город не найден — начните с первых букв названия</div>}
