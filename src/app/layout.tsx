@@ -17,6 +17,26 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'ru_RU',
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: `${SITE_NAME} — вакансии по всей России`,
+    description:
+      'Вакансии от проверенных партнёров: реальные зарплаты, отклик в один клик, без резюме и собеседований.',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'JOBINO — работа рядом' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} — вакансии по всей России`,
+    description: 'Вакансии от проверенных партнёров: реальные зарплаты и отклик в один клик.',
+    images: ['/og.png'],
+  },
+  alternates: {
+    canonical: SITE_URL,
+    types: { 'application/rss+xml': `${SITE_URL}/feed.xml` },
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -19,6 +19,7 @@ export async function GET() {
   add('/sitemaps/pages.xml', today)
   add('/sitemaps/professions.xml', today)
   add('/sitemaps/blog.xml', today)
+  add('/sitemaps/companies.xml', today)
   for (let i = 1; i <= chunks; i++) add(`/sitemaps/vacancies-${i}.xml`, today)
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

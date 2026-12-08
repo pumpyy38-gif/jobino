@@ -68,6 +68,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
             salary_period: v.salary_period,
             url: abs(url),
             employment: v.employment,
+            id: v.id,
           }),
         ]}
       />

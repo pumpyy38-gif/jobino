@@ -74,6 +74,15 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
     return xml(urlset(posts.map((p) => ({ loc: `/blog/${p.slug}`, lastmod: today, priority: '0.5' }))))
   }
 
+  if (chunk === 'companies') {
+    const rows = await q<{ slug: string }>(
+      `select c.slug from companies c
+       join vacancies v on v.company_id = c.id and v.status = 'active'
+       group by c.slug order by count(*) desc`,
+    )
+    return xml(urlset(rows.map((r) => ({ loc: `/company/${r.slug}`, lastmod: today, priority: '0.6' }))))
+  }
+
   const m = /^vacancies-(\d+)$/.exec(chunk)
   if (!m) return new Response('Not found', { status: 404 })
 

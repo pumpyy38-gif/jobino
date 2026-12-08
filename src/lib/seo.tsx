@@ -58,6 +58,18 @@ export function breadcrumbLd(items: Array<{ name: string; path: string }>) {
   }
 }
 
+const RF_CITIES = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Екатеринбург', 'Казань']
+
+function plainText(md: string): string {
+  return md
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/^\s*[-*]\s+/gm, '— ')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '$1')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
 export function jobPostingLd(v: {
   title: string
   description: string
@@ -69,6 +81,7 @@ export function jobPostingLd(v: {
   salary_period: string
   url: string
   employment?: string | null
+  id?: string | number
 }) {
   const unit = v.salary_period === 'hour' ? 'HOUR' : v.salary_period === 'shift' ? 'DAY' : 'MONTH'
   const salary: Record<string, unknown> = {
@@ -81,18 +94,35 @@ export function jobPostingLd(v: {
       unitText: unit,
     },
   }
+
+  const posted = new Date(v.published_at)
+  const validThrough = new Date(posted.getTime() + 60 * 24 * 3600 * 1000).toISOString().slice(0, 10)
+  const countryWide = !v.city_name || /росси/i.test(v.city_name)
+  const cities = countryWide ? RF_CITIES : [v.city_name as string]
+
+  const place = (locality: string) => ({
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressCountry: 'RU', addressLocality: locality },
+  })
+
+  const employmentMap: Record<string, string> = {
+    'Частичная занятость': 'PART_TIME',
+    'Подработка': 'PART_TIME',
+    'Временная работа': 'TEMPORARY',
+    'Стажировка': 'INTERN',
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
+    identifier: v.id ? { '@type': 'PropertyValue', name: SITE_NAME, value: String(v.id) } : undefined,
     title: v.title,
-    description: v.description.slice(0, 4000),
-    datePosted: new Date(v.published_at).toISOString().slice(0, 10),
-    employmentType: v.employment === 'Частичная занятость' ? 'PART_TIME' : 'FULL_TIME',
+    description: plainText(v.description).slice(0, 5000),
+    datePosted: posted.toISOString().slice(0, 10),
+    validThrough,
+    employmentType: employmentMap[v.employment || ''] || 'FULL_TIME',
     hiringOrganization: { '@type': 'Organization', name: v.company_name || 'Работодатель' },
-    jobLocation: {
-      '@type': 'Place',
-      address: { '@type': 'PostalAddress', addressCountry: 'RU', addressLocality: v.city_name || 'Россия' },
-    },
+    jobLocation: cities.length === 1 ? place(cities[0]) : cities.map(place),
     ...(v.salary_from || v.salary_to ? { baseSalary: salary } : {}),
     url: v.url,
     directApply: true,
