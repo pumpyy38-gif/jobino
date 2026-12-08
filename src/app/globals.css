@@ -830,3 +830,9 @@ p:last-child { margin-bottom: 0; }
 .rail-logo { width: 100%; max-width: 148px; height: 52px; border-radius: 12px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 4px 6px; margin: 0 auto 10px; display: block; }
 .mini-logo { width: 100%; max-width: 118px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 3px 5px; display: block; margin: 0 auto 6px; }
 .logo-tile img[src$=".svg"], .rail-logo[src$=".svg"], .mini-logo[src$=".svg"] { padding: 2px 3px; }
+
+/* Плашки логотипов на узких экранах — компактнее, чтобы не сжимать текст */
+@media (max-width: 640px) {
+  .rail-logo { max-width: 112px; height: 44px; padding: 3px 5px; margin-bottom: 8px; }
+  .mini-logo { max-width: 92px; height: 34px; padding: 2px 4px; margin-bottom: 5px; }
+}
