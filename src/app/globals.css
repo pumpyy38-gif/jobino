@@ -828,5 +828,6 @@ p:last-child { margin-bottom: 0; }
 }
 @media print { .snow { display: none; } }
 
-.rail-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 2px; margin: 0 auto 10px; display: block; }
-.mini-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 2px; display: block; margin: 0 auto 4px; }
+.rail-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 2px; margin: 0 auto 10px; display: block; }
+.mini-logo { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 2px; display: block; margin: 0 auto 4px; }
+.logo-tile img[src$=".svg"], .rail-logo[src$=".svg"], .mini-logo[src$=".svg"] { transform: scale(1.15); }

@@ -11,7 +11,7 @@ from PIL import Image
 
 DIR = Path('public/images/offers')
 CANVAS = 320
-PAD = 0.10  # отступ от края холста
+PAD = 0.05  # отступ от края холста
 
 
 def flatten_white(im: Image.Image) -> Image.Image:
