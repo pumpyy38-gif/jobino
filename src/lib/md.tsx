@@ -53,17 +53,33 @@ export function Article({ body }: { body: string }) {
     if (t.startsWith('## ')) {
       flush()
       out.push(<h2 key={i}>{inline(t.slice(3))}</h2>)
-    } else if (t.startsWith('### ')) {
+      return
+    }
+    if (t.startsWith('### ')) {
       flush()
       out.push(<h3 key={i}>{inline(t.slice(4))}</h3>)
-    } else if (/^[-—]\s/.test(t)) {
-      for (const line of t.split('\n')) {
-        if (/^[-—]\s/.test(line.trim())) list.push(line.trim().replace(/^[-—]\s+/, ''))
-      }
-    } else {
-      flush()
-      out.push(<p key={i}>{inline(t.replace(/\n/g, ' '))}</p>)
+      return
     }
+    // блок может быть смешанным: строка-подзаголовок, затем список
+    let para: string[] = []
+    const flushPara = () => {
+      if (!para.length) return
+      out.push(<p key={`p-${i}-${out.length}`}>{inline(para.join(' '))}</p>)
+      para = []
+    }
+    for (const raw of t.split('\n')) {
+      const line = raw.trim()
+      if (!line) continue
+      if (/^[-—•*]\s+/.test(line) && !/^\*\*[^*]+\*\*$/.test(line)) {
+        flushPara()
+        list.push(line.replace(/^[-—•*]\s+/, ''))
+      } else {
+        if (list.length) flush()
+        para.push(line)
+      }
+    }
+    flushPara()
+    flush()
   })
   flush()
 
