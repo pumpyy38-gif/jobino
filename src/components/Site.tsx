@@ -67,6 +67,7 @@ export function Footer() {
             <h4>Соискателям</h4>
             <ul>
               <li><Link href="/poisk">Поиск вакансий</Link></li>
+              <li><Link href="/professii">Профессии</Link></li>
               <li><Link href="/zarplaty">Зарплаты</Link></li>
               <li><Link href="/goroda">Города</Link></li>
               <li><Link href="/blog">Журнал</Link></li>

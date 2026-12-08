@@ -35,6 +35,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
       { loc: '/zarplaty', priority: '0.7' },
       { loc: '/goroda', priority: '0.6' },
       { loc: '/employer', priority: '0.6' },
+      { loc: '/professii', priority: '0.8' },
       { loc: '/blog', priority: '0.5' },
       { loc: '/policy', priority: '0.2' },
     ]
@@ -59,7 +60,14 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
        from vacancies v join cities ci on ci.id = v.city_id, unnest(v.tags) as t(tag)
        where v.status='active' group by ci.slug, t.tag having count(*) >= 3`,
     )
+    const nationalProfs = await q<{ slug: string }>(
+      `select p.slug from professions p
+       join vacancies v on v.profession_id = p.id and v.status='active'
+       group by p.slug order by count(*) desc`,
+    )
     const entries = [
+      { loc: '/professii', lastmod: today, priority: '0.8' },
+      ...nationalProfs.map((p) => ({ loc: `/professii/${p.slug}`, lastmod: today, priority: '0.8' })),
       ...pairs.map((p) => ({ loc: `/${p.city_slug}/vacancies/${p.prof_slug}`, lastmod: today, priority: '0.8' })),
       ...pairs.map((p) => ({ loc: `/${p.city_slug}/salary/${p.prof_slug}`, lastmod: today, priority: '0.6' })),
       ...tagRows

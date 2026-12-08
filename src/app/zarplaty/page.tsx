@@ -78,8 +78,8 @@ export default async function SalariesPage() {
         </div>
         <div className="chips">
           {profs.map((p) => (
-            <Link key={p.slug} href={`/poisk?q=${encodeURIComponent(p.name)}`} className="chip">
-              {p.name} <span className="count">{p.vacancies_count}</span>
+            <Link key={p.slug} href={`/professii/${p.slug}`} className="chip">
+              {p.name}
             </Link>
           ))}
         </div>
