@@ -31,6 +31,7 @@ export function tagHref(basePath: string, tag?: string | null) {
 
 const PERIOD: Record<string, string> = {
   month: 'в месяц',
+  day: 'в день',
   hour: 'в час',
   shift: 'за смену',
 }
@@ -59,7 +60,8 @@ export function monthlySalary(v: SalaryLike): number | null {
   const to = Number(v.salary_to) || 0
   const base = from && to ? (from + to) / 2 : to || from
   if (!base) return null
-  const k = v.salary_period === 'hour' ? 164 : v.salary_period === 'shift' ? 21 : 1
+  const k =
+    v.salary_period === 'hour' ? 164 : v.salary_period === 'shift' ? 21 : v.salary_period === 'day' ? 21 : 1
   return Math.round(base * k)
 }
 
