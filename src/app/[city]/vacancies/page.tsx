@@ -13,8 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city: slug } = await params
   const city = await getCity(slug)
   if (!city) return { title: 'Город не найден' }
+  // Считаем через тот же запрос, что и список: он учитывает вакансии «по всей России».
+  const total = await countVacancies({ cityId: city.id })
   return pageMeta({
-    title: `Вакансии в ${city.prepositional} — ${city.vacancies_count} предложений`,
+    title: `Вакансии в ${city.prepositional} — ${total} ${plural(total, ['предложение', 'предложения', 'предложений'])}`,
     description: `Все актуальные вакансии в ${city.prepositional}: графики, зарплаты, вахта и подработка. Фильтры по опыту и условиям, отклик без резюме.`,
     path: `/${city.slug}/vacancies`,
   })
