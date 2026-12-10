@@ -7,6 +7,7 @@ import { ApplyForm } from '@/components/ApplyForm'
 import { salaryLabel, TAGS, monogram } from '@/lib/ui'
 import { fmtDate, plural, timeAgo, truncate } from '@/lib/text'
 import { Article } from '@/lib/md'
+import { ShareRow } from '@/components/ShareRow'
 import { JsonLd, breadcrumbLd, jobPostingLd, pageMeta, abs } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -150,6 +151,8 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
               </>
             ) : null}
           </div>
+
+          <ShareRow url={abs(url)} title={`${v.title} — ${v.company_name || 'работа'}, ${v.city_name}`} />
 
           {similar.length > 0 && (
             <section className="section">

@@ -836,3 +836,9 @@ p:last-child { margin-bottom: 0; }
   .rail-logo { max-width: 112px; height: 44px; padding: 3px 5px; margin-bottom: 8px; }
   .mini-logo { max-width: 92px; height: 34px; padding: 2px 4px; margin-bottom: 5px; }
 }
+
+/* Кнопки «поделиться» на странице вакансии */
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 4px; }
+.share-btn { font: inherit; font-size: 13px; line-height: 1; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+.share-btn:hover { border-color: var(--accent); color: var(--accent); }
