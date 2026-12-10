@@ -45,6 +45,7 @@ export function ApplyForm({ vacancyId, cityName, vacancyTitle, compact }: Props)
         return
       }
       setState('done')
+      window.dispatchEvent(new Event('jobino:apply'))
     } catch {
       setError('Нет связи с сервером. Проверьте интернет и повторите.')
       setState('error')

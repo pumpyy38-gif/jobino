@@ -40,7 +40,24 @@ export function Analytics({ id }: { id: string }) {
     const allowed = document.cookie.split('; ').some((c) => c.startsWith('cookie_ok='))
     if (allowed) load()
     window.addEventListener('cookie-ok', load)
-    return () => window.removeEventListener('cookie-ok', load)
+
+    // Цели: переход к партнёру и отправка заявки — то, за что платят сети.
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      const link = target?.closest?.('a[href^="/go/"]') as HTMLAnchorElement | null
+      if (link && window.ym) window.ym(id, 'reachGoal', 'partner_click')
+    }
+    const onApply = () => {
+      if (window.ym) window.ym(id, 'reachGoal', 'apply_sent')
+    }
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('jobino:apply', onApply)
+
+    return () => {
+      window.removeEventListener('cookie-ok', load)
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('jobino:apply', onApply)
+    }
   }, [id])
 
   return (
