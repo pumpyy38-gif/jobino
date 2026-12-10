@@ -8,11 +8,11 @@ import.log
 .DS_Store
 /*.png
 /*.jpg
-/*.html
+//*.html
 .DS_Store
 tsconfig.tsbuildinfo
 
 # служебные выгрузки и скриншоты
-*.html
+/*.html
 /sm.xml
 /f.xml
