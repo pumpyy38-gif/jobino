@@ -68,7 +68,6 @@ export default async function HomePage() {
             </p>
             <div className="hero-actions">
               <Link href="/poisk" className="btn btn-primary">Смотреть вакансии</Link>
-              <Link href="/goroda" className="btn btn-outline">Выбрать город</Link>
             </div>
           </div>
 
