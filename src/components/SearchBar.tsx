@@ -26,18 +26,44 @@ export function CityCombo({
   const box = useRef<HTMLDivElement>(null)
   const id = useId()
 
+  // Подхватываем город, выбранный в шапке (кнопка «Ижевск») или подтверждённый в попапе.
+  useEffect(() => {
+    const apply = async () => {
+      const hit = document.cookie.split('; ').find((c) => c.startsWith('city_ok='))
+      const cookieSlug = hit ? decodeURIComponent(hit.split('=').slice(1).join('=')) : ''
+      if (!cookieSlug) return
+      setSlug(cookieSlug)
+      try {
+        const j = await fetch(`/api/cities?slug=${encodeURIComponent(cookieSlug)}`).then((r) => r.json())
+        if (j?.city?.name) setValue(j.city.name)
+      } catch {
+        /* оставим как есть */
+      }
+    }
+    if (!initialName) apply()
+    window.addEventListener('city-changed', apply)
+    return () => window.removeEventListener('city-changed', apply)
+  }, [initialName])
+
   useEffect(() => {
     if (!open) return
+    const q = value.trim()
+    // Пустой запрос не дёргаем: иначе в список вываливаются все 1150 городов.
+    if (q.length < 2) {
+      setItems([])
+      return
+    }
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/cities?q=${encodeURIComponent(value)}`)
+        const res = await fetch(`/api/cities?q=${encodeURIComponent(q)}`)
         const json = await res.json()
-        setItems(json.items || [])
+        const list: City[] = (json.items || []).filter((c: City) => c.slug !== 'rossiya')
+        setItems(list)
         setActive(0)
       } catch {
         setItems([])
       }
-    }, 120)
+    }, 140)
     return () => clearTimeout(t)
   }, [value, open])
 
@@ -100,7 +126,12 @@ export function CityCombo({
               <span>{c.name}</span>
             </div>
           ))}
-          {!items.length && <div className="combo-empty">Город не найден — начните с первых букв названия</div>}
+          {open && value.trim().length < 2 && (
+            <div className="combo-empty">Начните вводить название города — покажем совпадения</div>
+          )}
+          {open && value.trim().length >= 2 && !items.length && (
+            <div className="combo-empty">Город не найден — проверьте написание</div>
+          )}
         </div>
       )}
     </div>

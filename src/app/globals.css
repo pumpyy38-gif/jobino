@@ -483,7 +483,8 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 900px) {
-  .header .btn-primary { display: none; }
+  .header .header-inner > .btn-primary { display: none; }
+  .header .city-pop .btn-primary { display: inline-flex; }
 }
 
 @media (max-width: 1000px) {

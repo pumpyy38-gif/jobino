@@ -55,22 +55,6 @@ export default async function SalariesPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-head">
-          <h2>По городам</h2>
-          <Link href="/goroda">Все города</Link>
-        </div>
-        <div className="grid grid-4">
-          {cities.map((c) => (
-            <Link key={c.slug} href={`/${c.slug}/salary`} className="pill-card">
-              <span className="name">{c.name}</span>
-              <span className="meta">
-                {c.vacancies_count} {plural(c.vacancies_count, ['вакансия', 'вакансии', 'вакансий'])}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section className="section">
         <div className="section-head">

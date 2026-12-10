@@ -161,6 +161,7 @@ export function CityButton() {
   function confirm() {
     if (!slug) return
     saveCity(slug)
+    window.dispatchEvent(new Event('city-changed'))
     setOpen(false)
     setPicking(false)
   }
@@ -172,7 +173,10 @@ export function CityButton() {
     setOpen(false)
     setPicking(false)
     setQuery('')
-    router.push(`/${next}`)
+    window.dispatchEvent(new Event('city-changed'))
+    // Переходим на страницу города только если уже находимся на городской странице,
+    // иначе остаёмся там, где были (например, в поиске или на главной).
+    if (pathSlug) router.push(`/${next}${pathname.split('/').slice(2).join('/') ? `/${pathname.split('/').slice(2).join('/')}` : ''}`)
   }
 
   const label = name || (slug ? 'Город' : 'Выбрать город')
