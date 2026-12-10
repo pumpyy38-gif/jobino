@@ -102,12 +102,6 @@ export default async function ProfessionPage({ params }: { params: Promise<{ slu
 
   const faq = [
     {
-      q: `Сколько зарабатывает ${name} в России?`,
-      a: med
-        ? `По вакансиям с указанной зарплатой медиана — ${fmtMoney(med)} ₽ в месяц. Половина предложений в диапазоне ${fmtMoney(p25 || med)}–${fmtMoney(p75 || med)} ₽. Итоговый доход зависит от графика, переработок и региона.`
-        : `Сумма зависит от города и графика: часть работодателей указывает доход только на собеседовании. Смотрите конкретные предложения в списке — там указаны условия.`,
-    },
-    {
       q: 'Берут ли на эту работу без опыта?',
       a: 'Да, для большинства массовых позиций опыт не требуется: обучение занимает от одного дня до недели. В объявлениях такие вакансии помечены «без опыта» и «без резюме».',
     },
@@ -134,31 +128,8 @@ export default async function ProfessionPage({ params }: { params: Promise<{ slu
       <h1>Работа {instrName} в России</h1>
       <p className="lead">
         {total} {plural(total, ['вакансия', 'вакансии', 'вакансий'])} по стране
-        {med ? `, медиана зарплаты — ${fmtMoney(med)} ₽ в месяц` : ''}. Отклик без резюме, ответ работодателя в течение рабочего дня.
+. Отклик без резюме, ответ работодателя в течение рабочего дня.
       </p>
-
-      {med && (
-        <div className="card" style={{ marginTop: 18 }}>
-          <h3>Сколько платят</h3>
-          <div className="stat-row" style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginTop: 10 }}>
-            <div>
-              <div className="muted small">нижняя четверть</div>
-              <b>{fmtMoney(p25 || med)} ₽</b>
-            </div>
-            <div>
-              <div className="muted small">медиана</div>
-              <b style={{ fontSize: 22 }}>{fmtMoney(med)} ₽</b>
-            </div>
-            <div>
-              <div className="muted small">верхняя четверть</div>
-              <b>{fmtMoney(p75 || med)} ₽</b>
-            </div>
-          </div>
-          <p className="small muted" style={{ marginTop: 10 }}>
-            Расчёт по {stats?.with_salary ?? 0} вакансиям с указанной зарплатой. Это ориентир по рынку, а не данные Росстата.
-          </p>
-        </div>
-      )}
 
       <section className="section">
         <div className="section-head">

@@ -32,7 +32,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
     const entries: Array<{ loc: string; lastmod?: string; priority?: string }> = [
       { loc: '/', priority: '1.0' },
       { loc: '/poisk', priority: '0.7' },
-      { loc: '/zarplaty', priority: '0.7' },
       { loc: '/goroda', priority: '0.6' },
       { loc: '/employer', priority: '0.6' },
       { loc: '/professii', priority: '0.8' },
@@ -42,7 +41,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
     for (const c of cities) {
       entries.push({ loc: `/${c.slug}`, lastmod: today, priority: '0.9' })
       entries.push({ loc: `/${c.slug}/vacancies`, lastmod: today, priority: '0.8' })
-      entries.push({ loc: `/${c.slug}/salary`, lastmod: today, priority: '0.6' })
     }
     return xml(urlset(entries))
   }
@@ -69,7 +67,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ chunk: string 
       { loc: '/professii', lastmod: today, priority: '0.8' },
       ...nationalProfs.map((p) => ({ loc: `/professii/${p.slug}`, lastmod: today, priority: '0.8' })),
       ...pairs.map((p) => ({ loc: `/${p.city_slug}/vacancies/${p.prof_slug}`, lastmod: today, priority: '0.8' })),
-      ...pairs.map((p) => ({ loc: `/${p.city_slug}/salary/${p.prof_slug}`, lastmod: today, priority: '0.6' })),
       ...tagRows
         .filter((t) => FILTER_TAGS.includes(t.tag))
         .map((t) => ({ loc: `/${t.city_slug}/vacancies/${t.tag}`, lastmod: today, priority: '0.7' })),

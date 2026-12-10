@@ -26,7 +26,7 @@ export default function NotFound() {
               Вакансии рядом с вами
             </p>
           </Link>
-          <Link href="/zarplaty" className="card card-link">
+          <Link href="/professii" className="card card-link">
             <strong>Зарплаты</strong>
             <p className="small muted" style={{ marginTop: 6 }}>
               Медианы по профессиям

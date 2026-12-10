@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = pageMeta({
   title: 'Профессии: сколько платят и кого берут без опыта',
   description:
-    'Справочник профессий с медианными зарплатами по России: склад, доставка, торговля, производство, медицина, офис. Требования, график и вакансии по каждой специальности.',
+    'Справочник профессий: склад, доставка, торговля, производство, медицина, офис. Требования, график и вакансии по каждой специальности.',
   path: '/professii',
 })
 
@@ -34,7 +34,7 @@ export default async function ProfessionsPage() {
       <Breadcrumbs items={[{ label: 'Профессии', href: '/professii' }]} />
       <h1>Профессии: сколько платят и кого берут</h1>
       <p className="lead">
-        Собрали специальности, по которым сейчас есть вакансии: медианная зарплата по стране, города и условия.
+        Собрали специальности, по которым сейчас есть вакансии: города, условия и требования.
         Данные пересчитываются по активным объявлениям.
       </p>
 
@@ -44,7 +44,7 @@ export default async function ProfessionsPage() {
             <Link key={r.slug} href={`/professii/${r.slug}`} className="card" style={{ display: 'block', textDecoration: 'none' }}>
               <b>{r.name}</b>
               <div className="small muted" style={{ marginTop: 6 }}>
-                {r.n} {plural(r.n, ['вакансия', 'вакансии', 'вакансий'])}{r.med ? ` · медиана ${fmt(Math.round(Number(r.med)))} ₽` : ''}
+                {r.n} {plural(r.n, ['вакансия', 'вакансии', 'вакансий'])}
               </div>
             </Link>
           ))}

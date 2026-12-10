@@ -142,18 +142,6 @@ export default async function ProfessionTagPage({
               Смотреть без фильтра
             </Link>
           </div>
-          {stats && (
-            <div className="card">
-              <h3>Зарплата</h3>
-              <div className="tabular" style={{ fontSize: 24, fontWeight: 600, marginTop: 4 }}>
-                {fmtMoney(stats.median)} ₽
-              </div>
-              <div className="small muted">медиана по профессии в городе</div>
-              <Link href={`/${city.slug}/salary/${prof.slug}`} className="small" style={{ display: 'inline-block', marginTop: 10 }}>
-                Подробная статистика
-              </Link>
-            </div>
-          )}
         </aside>
       </div>
     </div>

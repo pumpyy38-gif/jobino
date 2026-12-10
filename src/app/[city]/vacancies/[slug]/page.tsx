@@ -187,21 +187,6 @@ export default async function ProfessionOrTagPage({
           </div>
 
           <aside className="side">
-            {stats && (
-              <div className="card">
-                <h3>Зарплата</h3>
-                <div className="tabular" style={{ fontSize: 26, fontWeight: 600, marginTop: 4 }}>
-                  {fmtMoney(stats.median)} ₽
-                </div>
-                <div className="small muted">медиана в месяц</div>
-                <div className="small muted" style={{ marginTop: 8 }}>
-                  половина вакансий с указанной зарплатой — от {fmtMoney(stats.p25)} до {fmtMoney(stats.p75)} ₽
-                </div>
-                <Link href={`/${city.slug}/salary/${prof.slug}`} className="btn btn-outline btn-sm btn-block" style={{ marginTop: 12 }}>
-                  Статистика зарплат
-                </Link>
-              </div>
-            )}
 
             {related.length > 0 && (
               <div className="card">

@@ -116,22 +116,6 @@ export default async function CityPage({
         </div>
 
         <aside className="side">
-          {salaryProfs.length > 0 && (
-            <div className="card">
-              <h3>Сколько платят</h3>
-              <div className="side-list">
-                {salaryProfs.slice(0, 8).map((p) => (
-                  <Link key={p.slug} href={`/${city.slug}/salary/${p.slug}`}>
-                    <span>{p.name}</span>
-                    <span className="count tabular">{fmtMoney(p.median)} ₽</span>
-                  </Link>
-                ))}
-              </div>
-              <Link href={`/${city.slug}/salary`} className="small" style={{ display: 'inline-block', marginTop: 10 }}>
-                Все зарплаты города
-              </Link>
-            </div>
-          )}
           {comps.length > 0 && (
             <div className="card">
               <h3>Компании</h3>

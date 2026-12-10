@@ -60,8 +60,6 @@ export default async function SearchPage({
         </p>
       </div>
 
-      <SearchBar defaultQuery={q} defaultCity={citySlug} defaultCityName={city?.name || ''} />
-
       {!q && (
         <div className="chips" style={{ marginTop: 14 }}>
           {profs.map((p) => (
@@ -106,15 +104,6 @@ export default async function SearchPage({
             </div>
             <Link href="/goroda" className="small" style={{ display: 'inline-block', marginTop: 10 }}>
               Все города
-            </Link>
-          </div>
-          <div className="card">
-            <h3>Зарплаты</h3>
-            <p className="small muted" style={{ marginTop: 6 }}>
-              Медианы по профессиям и городам — чтобы понять рынок до отклика.
-            </p>
-            <Link href="/zarplaty" className="btn btn-outline btn-sm btn-block" style={{ marginTop: 10 }}>
-              Смотреть зарплаты
             </Link>
           </div>
         </aside>

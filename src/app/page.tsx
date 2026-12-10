@@ -1,7 +1,6 @@
 import Link from 'next/link'
-import { SearchBar } from '@/components/SearchBar'
-import { IconArrow, IconBox, IconHammer, IconMed, IconShop, IconCup, IconTruck, IconBriefcase, IconCheck, IconChart, IconPin } from '@/components/Icons'
-import { popularProfessions, latestVacancies, siteTotals, topSalaries, listPosts } from '@/lib/queries'
+import { IconArrow, IconBox, IconHammer, IconMed, IconShop, IconCup, IconTruck, IconBriefcase, IconCheck } from '@/components/Icons'
+import { popularProfessions, latestVacancies, siteTotals, listPosts } from '@/lib/queries'
 import { fmtMoney, plural, timeAgo } from '@/lib/text'
 import { pageMeta } from '@/lib/seo'
 import { coverFor } from '@/lib/covers'
@@ -45,11 +44,10 @@ function money(v: { salary_from: number | null; salary_to: number | null }) {
 }
 
 export default async function HomePage() {
-  const [professions, totals, fresh, salaries, posts] = await Promise.all([
+  const [professions, totals, fresh, posts] = await Promise.all([
     popularProfessions(8),
     siteTotals(),
     latestVacancies(8),
-    topSalaries(3),
     listPosts(),
   ])
 
@@ -68,7 +66,10 @@ export default async function HomePage() {
             <p className="lead">
               Вакансии от проверенных партнёров: реальные вилки, понятные условия, отклик в один клик.
             </p>
-            <SearchBar />
+            <div className="hero-actions">
+              <Link href="/poisk" className="btn btn-primary">Смотреть вакансии</Link>
+              <Link href="/goroda" className="btn btn-outline">Выбрать город</Link>
+            </div>
           </div>
 
           <aside className="steps">
@@ -120,7 +121,6 @@ export default async function HomePage() {
       <section className="section">
         <div className="section-head">
           <h2>Популярные направления</h2>
-          <Link href="/zarplaty">Сколько платят <IconArrow size={14} /></Link>
         </div>
         <div className="tiles">
           {professions.slice(0, 7).map((p) => (
@@ -131,20 +131,6 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
-          <Link href="/zarplaty" className="tile">
-            <span className="tile-ico">{<IconChart size={22} />}</span>
-            <span>
-              <b>Зарплаты</b>
-              <span>медианы по профессиям</span>
-            </span>
-          </Link>
-          <Link href="/goroda" className="tile">
-            <span className="tile-ico">{<IconPin size={22} />}</span>
-            <span>
-              <b>Города</b>
-              <span>работа рядом с домом</span>
-            </span>
-          </Link>
           <Link href="/poisk" className="tile" style={{ borderStyle: 'dashed', background: 'var(--surface)' }}>
             <span className="tile-ico"><IconArrow size={20} /></span>
             <span>
@@ -180,30 +166,6 @@ export default async function HomePage() {
               <span className="name">Подборка по фильтрам</span>
               <span className="where">город, график, зарплата</span>
             </Link>
-          </div>
-        </section>
-      )}
-
-      {salaries.length > 0 && (
-        <section className="section">
-          <div className="section-head">
-            <h2>Сколько платят</h2>
-            <Link href="/zarplaty">Все зарплаты</Link>
-          </div>
-          <div className="grid grid-3">
-            {salaries.map((s) => (
-              <Link key={`${s.city_slug}-${s.profession_slug}`} href={`/${s.city_slug}/salary/${s.profession_slug}`} className="card card-link">
-                <div className="small muted">
-                  {s.profession_name} · {s.city_name}
-                </div>
-                <div className="tabular" style={{ fontSize: 28, fontWeight: 700, color: 'var(--money)', margin: '4px 0 2px' }}>
-                  {fmtMoney(s.median)} ₽
-                </div>
-                <div className="small muted">
-                  медиана по {s.count} {plural(s.count, ['вакансии', 'вакансиям', 'вакансиям'])}
-                </div>
-              </Link>
-            ))}
           </div>
         </section>
       )}

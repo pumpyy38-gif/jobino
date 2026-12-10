@@ -57,7 +57,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </p>
           <Article body={post.body} />
           <div className="note" style={{ marginTop: 24 }}>
-            Не нашли ответ? Посмотрите <Link href="/zarplaty">медианы зарплат по профессиям</Link> или сразу
+            Не нашли ответ? Посмотрите <Link href="/professii">профессии с вакансиями</Link> или сразу
             откликнитесь на <Link href="/poisk">подходящую вакансию</Link>.
           </div>
         </article>

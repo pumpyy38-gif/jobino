@@ -1,6 +1,6 @@
 import { NewYearHat } from './NewYearHat'
 import Link from 'next/link'
-import { IconBriefcase, IconSearch, IconPin, IconChart, IconUser } from './Icons'
+import { IconBriefcase, IconSearch, IconPin, IconUser } from './Icons'
 import { Nav } from './Nav'
 import { getOperator } from '@/lib/legal'
 import { CityButton } from './CityButton'
@@ -44,7 +44,6 @@ export function MobileNav({ active }: { active?: 'vacancies' | 'salaries' | 'cit
   return (
     <nav className="mobile-nav" aria-label="Мобильная навигация">
       {item('vacancies', '/poisk', 'Вакансии', <IconSearch size={20} />)}
-      {item('salaries', '/zarplaty', 'Зарплаты', <IconChart size={20} />)}
       {item('cities', '/goroda', 'Города', <IconPin size={20} />)}
       {item('employer', '/employer', 'Работодателю', <IconUser size={20} />)}
     </nav>
@@ -68,7 +67,6 @@ export function Footer() {
             <ul>
               <li><Link href="/poisk">Поиск вакансий</Link></li>
               <li><Link href="/professii">Профессии</Link></li>
-              <li><Link href="/zarplaty">Зарплаты</Link></li>
               <li><Link href="/goroda">Города</Link></li>
               <li><Link href="/blog">Журнал</Link></li>
             </ul>

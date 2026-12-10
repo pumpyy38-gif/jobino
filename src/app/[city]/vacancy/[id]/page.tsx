@@ -154,6 +154,18 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
 
           <ShareRow url={abs(url)} title={`${v.title} — ${v.company_name || 'работа'}, ${v.city_name}`} />
 
+      <div className="sticky-cta">
+        {v.provider_code ? (
+          <Link href={`/go/v${v.id}`} className="btn btn-primary">
+            Перейти к отклику
+          </Link>
+        ) : (
+          <a href="#apply" className="btn btn-primary">
+            Откликнуться
+          </a>
+        )}
+      </div>
+
           {similar.length > 0 && (
             <section className="section">
               <h2 style={{ marginBottom: 12 }}>Похожие вакансии</h2>
@@ -215,31 +227,9 @@ export default async function VacancyPage({ params }: { params: Promise<{ city: 
             </div>
           </div>
 
-          <div className="card">
-            <h3>Сколько платят рядом</h3>
-            <p className="small muted" style={{ marginTop: 6 }}>
-              Медиана по профессии в городе и все вакансии — в одном разделе.
-            </p>
-            {v.profession_slug && (
-              <Link href={`/${v.city_slug}/salary/${v.profession_slug}`} className="btn btn-outline btn-sm btn-block" style={{ marginTop: 10 }}>
-                Статистика зарплат
-              </Link>
-            )}
-          </div>
         </aside>
       </div>
 
-      <div className="sticky-cta">
-        {v.provider_code ? (
-          <Link href={`/go/v${v.id}`} className="btn btn-primary">
-            Перейти к отклику
-          </Link>
-        ) : (
-          <a href="#apply" className="btn btn-primary">
-            Откликнуться
-          </a>
-        )}
-      </div>
     </div>
   )
 }

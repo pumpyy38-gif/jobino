@@ -108,22 +108,6 @@ export default async function CityVacanciesPage({
             </div>
           </div>
           )}
-          {profs.filter((p) => p.median).length > 0 && (
-            <div className="card">
-              <h3>Медианы зарплат</h3>
-              <div className="side-list">
-                {profs
-                  .filter((p) => p.median)
-                  .slice(0, 6)
-                  .map((p) => (
-                    <Link key={p.slug} href={`/${city.slug}/salary/${p.slug}`}>
-                      <span>{p.name}</span>
-                      <span className="count tabular">{fmtMoney(p.median)} ₽</span>
-                    </Link>
-                  ))}
-              </div>
-            </div>
-          )}
         </aside>
       </div>
     </div>
