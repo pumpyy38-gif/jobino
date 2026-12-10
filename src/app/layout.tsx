@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
     types: { 'application/rss+xml': `${SITE_URL}/feed.xml` },
   },
+  other: {
+    'yandex-verification': 'c8f9302645aad021',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
