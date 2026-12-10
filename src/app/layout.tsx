@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const metrika = process.env.METRIKA_ID
+  const metrika = process.env.METRIKA_ID || '114998923'
   return (
     <html lang="ru">
       <body>

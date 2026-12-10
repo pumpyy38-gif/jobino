@@ -25,7 +25,16 @@ export function Analytics({ id }: { id: string }) {
           ;(window.ym as unknown as { a: unknown[] }).a = (window.ym as unknown as { a: unknown[] }).a || []
           ;(window.ym as unknown as { a: unknown[] }).a.push(args)
         }
-      window.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true })
+      window.ym(id, 'init', {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: 'dataLayer',
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      })
     }
 
     const allowed = document.cookie.split('; ').some((c) => c.startsWith('cookie_ok='))
@@ -34,5 +43,14 @@ export function Analytics({ id }: { id: string }) {
     return () => window.removeEventListener('cookie-ok', load)
   }, [id])
 
-  return null
+  return (
+    <noscript>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://mc.yandex.ru/watch/${id}`}
+        style={{ position: 'absolute', left: '-9999px' }}
+        alt=""
+      />
+    </noscript>
+  )
 }
